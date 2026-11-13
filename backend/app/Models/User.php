@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+// 'role' NO se incluye a propósito: si fuera rellenable, alguien podría
+// registrarse como admin enviando role=admin en el formulario
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -41,5 +43,11 @@ class User extends Authenticatable
     public function cartItems(): HasMany
     {
         return $this->hasMany(CartItem::class);
+    }
+
+    // Comprueba si el usuario es administrador
+    public function isAdmin(): bool
+    {
+        return $this->role === "admin";
     }
 }
