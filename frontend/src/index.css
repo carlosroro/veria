@@ -10,6 +10,7 @@
   --color-border: #E4EEE8;        /* bordes suaves */
   --color-border-strong: #CFE3D8; /* bordes de botones */
   --color-white: #FFFFFF;
+  --color-text-soft: #2F3B35;      /* textos secundarios */
 
   /* Maquetación */
   --max-width: 1360px;             /* ancho máximo del contenido */
@@ -43,4 +44,35 @@ a {
 
 a:hover {
   color: var(--color-primary-dark);
+}
+
+/* ===== Botones (se usan en varias páginas) ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 27px;          /* la mitad de la altura: bordes totalmente redondos */
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+}
+
+.btn--secondary {
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-primary-soft);
 }
