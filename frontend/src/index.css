@@ -6,6 +6,13 @@
   --color-accent: #F28B61;        /* coral: ofertas y botones secundarios */
   --color-bg: #FAF9F5;            /* crema: fondo general */
   --color-text: #252525;          /* carbón: texto */
+  --color-primary-dark: #1C5A42;  /* hover y títulos sobre verde suave */
+  --color-border: #E4EEE8;        /* bordes suaves */
+  --color-border-strong: #CFE3D8; /* bordes de botones */
+  --color-white: #FFFFFF;
+
+  /* Maquetación */
+  --max-width: 1360px;             /* ancho máximo del contenido */
 
   /* Tipografía */
   --font-base: 'Inter Variable', system-ui, sans-serif;
@@ -19,7 +26,7 @@
 body {
   margin: 0;
   font-family: var(--font-base);
-  background-color: var(--color-bg);
+  background-color: var(--color-white);
   color: var(--color-text);
   line-height: 1.5;
 }
@@ -27,4 +34,13 @@ body {
 img {
   max-width: 100%;
   display: block;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
 }
