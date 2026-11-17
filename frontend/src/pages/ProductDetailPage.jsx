@@ -3,10 +3,7 @@ import { Link, useParams } from 'react-router'
 import { apiGet } from '../services/api'
 import NotFoundPage from './NotFoundPage'
 import './ProductDetailPage.css'
-
-// Precio en formato español: 8.95 → "8,95 €"
-const formatPrice = (price) =>
-  new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(price)
+import { formatPrice } from '../utils/format'
 
 // La página lee el :slug de la dirección y monta el detalle con key={slug}:
 // al pasar de un producto a otro, React lo crea de nuevo con el estado limpio

@@ -11,6 +11,8 @@
   --color-border-strong: #CFE3D8; /* bordes de botones */
   --color-white: #FFFFFF;
   --color-text-soft: #2F3B35;      /* textos secundarios */
+  --color-text-muted: #5A5A5A;     /* textos terciarios: formato, descripciones */
+  --color-surface: #F2F8F4;        /* fondo de imágenes vacías y tarjetas */
 
   /* Maquetación */
   --max-width: 1360px;             /* ancho máximo del contenido */
@@ -75,4 +77,17 @@ a:hover {
 
 .btn--secondary:hover {
   background-color: var(--color-primary-soft);
+}
+
+/* ===== Contenedor: mismo ancho y márgenes que la cabecera ===== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
 }
