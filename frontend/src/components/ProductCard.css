@@ -91,12 +91,18 @@
   cursor: pointer;
 }
 
-.product-card__add:hover {
+.product-card__add:hover:not(:disabled) {
   background-color: var(--color-primary-dark);
 }
 
-.product-card__no-stock {
-  font-size: 14px;
+.product-card__badge--out {
+  background-color: var(--color-text);
+  color: var(--color-white);
   font-weight: 600;
-  color: var(--color-text-muted);
+}
+
+.product-card__add:disabled {
+  background-color: #EDEDEA;
+  color: #6B6B6B;
+  cursor: default;
 }
