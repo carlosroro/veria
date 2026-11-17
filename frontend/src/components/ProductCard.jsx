@@ -20,7 +20,12 @@ function ProductCard({ product, isNew = false }) {
             <path d="M21 16l-5-5-9 9" />
           </svg>
         )}
-        {isNew && <span className="product-card__badge">Nuevo</span>}
+        {/* Agotado tiene prioridad sobre "Nuevo" */}
+        {outOfStock ? (
+          <span className="product-card__badge product-card__badge--out">Sin stock</span>
+        ) : (
+          isNew && <span className="product-card__badge">Nuevo</span>
+        )}
       </Link>
 
       <div className="product-card__body">
@@ -33,7 +38,7 @@ function ProductCard({ product, isNew = false }) {
 
           {/* Regla del plan: sin stock se ve, pero no se puede añadir */}
           {outOfStock ? (
-            <span className="product-card__no-stock">Agotado</span>
+            <button type="button" className="product-card__add" disabled>Agotado</button>
           ) : (
             <button type="button" className="product-card__add" aria-label={`Añadir ${product.name} a la cesta`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">

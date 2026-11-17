@@ -91,3 +91,13 @@ a:hover {
     padding: 0 20px;
   }
 }
+
+/* Oculta un elemento a la vista pero no a los lectores de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
