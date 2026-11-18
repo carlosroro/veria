@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductSeeder extends Seeder
@@ -64,17 +66,22 @@ class ProductSeeder extends Seeder
     {
         $categories = Category::pluck('id', 'slug'); // ['frutas' => 1, 'verduras' => 2, ...]
 
+        // Empieza con la carpeta de imágenes de productos vacía (igual que la base de datos)
+        Storage::disk('public')->deleteDirectory('products');
+
         foreach (self::PRODUCTS as $categorySlug => $products) {
             foreach ($products as [$name, $description, $format, $price, $stock]) {
+                $slug = Str::slug($name);
+
                 Product::create([
                     'category_id' => $categories[$categorySlug],
                     'name' => $name,
-                    'slug' => Str::slug($name),
+                    'slug' => $slug,
                     'description' => $description,
                     'format' => $format,
                     'price' => $price,
                     'stock' => $stock,
-                    'image' => null,
+                    'image' => $this->copyImage($slug),
                     'active' => true,
                 ]);
             }
@@ -89,8 +96,27 @@ class ProductSeeder extends Seeder
             'format' => '800 g',
             'price' => 1.60,
             'stock' => 20,
-            'image' => null,
+            'image' => $this->copyImage('galletas-maria-descatalogado'),
             'active' => false,
         ]);
+    }
+
+    /**
+     * Copia la foto del producto (database/seeders/images/{slug}.jpg) al disco público,
+     * donde también guardará las suyas el panel de administración.
+     * Devuelve la ruta para la columna 'image' (products/{slug}.jpg), o null si no hay foto.
+     */
+    private function copyImage(string $slug): ?string
+    {
+        $source = database_path("seeders/images/{$slug}.jpg");
+
+        if (! File::exists($source)) {
+            return null;
+        }
+
+        $path = "products/{$slug}.jpg";
+        Storage::disk('public')->put($path, File::get($source));
+
+        return $path;
     }
 }

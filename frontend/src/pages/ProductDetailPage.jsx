@@ -54,8 +54,8 @@ function ProductDetail({ slug }) {
       <div className="product-detail__inner">
         <div className="product-detail__main">
           {/* Imagen del producto (o hueco si todavía no tiene) */}
-          {product.image ? (
-            <img className="product-detail__image" src={product.image} alt={product.name} />
+          {product.image_url ? (
+            <img className="product-detail__image" src={product.image_url} alt={product.name} />
           ) : (
             <div className="product-detail__image product-detail__image--empty" role="img" aria-label="Producto sin imagen">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

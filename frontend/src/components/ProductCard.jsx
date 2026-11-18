@@ -10,8 +10,8 @@ function ProductCard({ product, isNew = false }) {
   return (
     <article className="product-card">
       <Link to={url} className="product-card__image" aria-label={`Ver detalle de ${product.name}`}>
-        {product.image ? (
-          <img src={product.image} alt="" />
+        {product.image_url ? (
+          <img src={product.image_url} alt="" />
         ) : (
           // Mientras no haya imagen, un icono genérico
           <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

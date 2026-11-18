@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,6 +15,16 @@ class Product extends Model
         'category_id', 'name', 'slug', 'description',
         'format', 'price', 'stock', 'image', 'active'
     ];
+
+    // Se añade al JSON de la API junto al resto de campos
+    protected $appends = ['image_url'];
+
+    // 'image' guarda la ruta dentro del disco público (products/aceite.jpg);
+    // 'image_url' es la dirección para el navegador (/storage/products/aceite.jpg)
+    protected function imageUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->image ? '/storage/'.$this->image : null);
+    }
 
     protected function casts(): array
     {
