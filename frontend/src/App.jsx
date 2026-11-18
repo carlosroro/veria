@@ -9,6 +9,9 @@ import ContactPage from './pages/ContactPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import NotFoundPage from './pages/NotFoundPage'
+import ProtectedRoute from './components/ProtectedRoute'
+import MyOrdersPage from './pages/MyOrdersPage'
+import AdminPage from './pages/AdminPage'
 
 function App() {
   return (
@@ -23,6 +26,16 @@ function App() {
         <Route path="contacto" element={<ContactPage />} />
         <Route path="iniciar-sesion" element={<LoginPage />} />
         <Route path="registro" element={<RegisterPage />} />
+
+        {/* Solo con sesión iniciada */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="mis-pedidos" element={<MyOrdersPage />} />
+        </Route>
+
+        {/* Solo administradores */}
+        <Route element={<ProtectedRoute adminOnly />}>
+          <Route path="admin" element={<AdminPage />} />
+        </Route>
 
         {/* Cualquier otra dirección → página de error */}
         <Route path="*" element={<NotFoundPage />} />
