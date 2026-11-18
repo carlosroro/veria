@@ -1,8 +1,12 @@
 import { Link, NavLink } from 'react-router'
+import { useAuth } from '../../context/AuthContext'
+import AccountMenu from './AccountMenu'
 import logo from '../../assets/veria-logo.png'
 import './Header.css'
 
 function Header() {
+  const { user, loading } = useAuth()
+
   return (
     <header className="header">
       <div className="header__inner">
@@ -19,13 +23,19 @@ function Header() {
         </nav>
 
         <div className="header__actions">
-          <Link to="/iniciar-sesion" className="header__login">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
-            </svg>
-            Iniciar sesión
-          </Link>
+          {/* Mientras se comprueba la sesión no se pinta nada, para que no parpadee "Iniciar sesión".
+              Con sesión: menú "Hola, …". Sin sesión: enlace para iniciarla */}
+          {!loading && (user ? (
+            <AccountMenu />
+          ) : (
+            <NavLink to="/iniciar-sesion" className="header__login">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+              </svg>
+              Iniciar sesión
+            </NavLink>
+          ))}
 
           <Link to="/cesta" className="header__cart">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

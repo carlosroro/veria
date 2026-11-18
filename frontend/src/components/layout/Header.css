@@ -63,6 +63,11 @@
   font-weight: 500;
 }
 
+.header__login.active {
+  border: 2px solid var(--color-primary);
+  font-weight: 700;
+}
+
 .header__cart {
   display: flex;
   align-items: center;
