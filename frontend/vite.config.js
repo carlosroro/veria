@@ -6,9 +6,10 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      // Las peticiones a /api y /sanctum se reenvían al backend de Laravel
+      // Las peticiones a /api, /sanctum y /storage (imágenes) se reenvían al backend de Laravel
       '/api': 'http://127.0.0.1:8000',
       '/sanctum': 'http://127.0.0.1:8000',
+      '/storage': 'http://127.0.0.1:8000',
     },
   },
 })
