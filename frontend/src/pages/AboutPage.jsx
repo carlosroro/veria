@@ -6,14 +6,14 @@ import './AboutPage.css'
 const VALUES = [
   {
     title: 'Cercanía',
-    text: '[Una frase sobre el trato con los clientes del barrio.]',
+    text: 'Conocemos a nuestros clientes por su nombre y preparamos cada pedido como si fuera para nuestra propia casa.',
     icon: (
       <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
     ),
   },
   {
     title: 'Producto fresco',
-    text: '[Una frase sobre la calidad y el origen de los productos.]',
+    text: 'Trabajamos con proveedores de la zona para que la fruta, la verdura, la carne y el pan lleguen frescos cada día.',
     icon: (
       <>
         <path d="M5 19c0-8 6-13 14-14 0 8-5 14-13 14z" />
@@ -23,7 +23,7 @@ const VALUES = [
   },
   {
     title: 'Compra fácil',
-    text: '[Una frase sobre la comodidad de comprar online y recibirlo en casa.]',
+    text: 'Encuentra lo que necesitas en pocos clics y recíbelo en casa o recógelo en la tienda cuando mejor te venga.',
     icon: (
       <>
         <path d="M3 4h2l2.4 11h11.2L21 7H6.2" />
@@ -45,8 +45,16 @@ function AboutPage() {
           <div className="about__intro-text">
             <span className="about__eyebrow">Nuestra historia</span>
             <h2 className="about__heading">Tu supermercado de siempre, ahora también online</h2>
-            <p>[Quiénes sois: cómo nace Véria, dónde está la tienda y desde cuándo. Dos o tres frases.]</p>
-            <p>[Qué ofrecéis: compra online con entrega a domicilio o recogida en tienda, producto fresco y trato cercano.]</p>
+            <p>
+              Véria nació como un supermercado de barrio en la calle Arcos de la Frontera, en
+              Córdoba. Desde el primer día nos propusimos lo mismo: buen producto, precios justos
+              y un trato cercano con cada vecino.
+            </p>
+            <p>
+              Ahora damos un paso más con nuestra tienda online: haz tu compra cuando quieras y
+              elige si te la llevamos a casa o si prefieres recogerla en la tienda, sin gastos de
+              envío.
+            </p>
           </div>
 
           {/* Hueco para la foto de la tienda o del equipo (pendiente) */}
