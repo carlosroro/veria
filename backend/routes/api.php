@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
 
 // Catálogo (público)
 Route::get('/categories', [CategoryController::class, 'index']);
@@ -24,5 +25,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
 // ===== Panel de administración: solo role = admin =====
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
-    // Aquí irán las rutas del panel
+    // Categorías: listado, alta, edición y borrado (solo si no tienen productos)
+    Route::apiResource('categories', AdminCategoryController::class)->except('show');
 });
