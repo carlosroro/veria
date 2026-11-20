@@ -11,7 +11,9 @@ import RegisterPage from './pages/RegisterPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import MyOrdersPage from './pages/MyOrdersPage'
-import AdminPage from './pages/AdminPage'
+import AdminLayout from './components/admin/AdminLayout'
+import AdminComingSoonPage from './pages/admin/AdminComingSoonPage'
+import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
 
 function App() {
   return (
@@ -32,13 +34,17 @@ function App() {
           <Route path="mis-pedidos" element={<MyOrdersPage />} />
         </Route>
 
-        {/* Solo administradores */}
-        <Route element={<ProtectedRoute adminOnly />}>
-          <Route path="admin" element={<AdminPage />} />
-        </Route>
-
         {/* Cualquier otra dirección → página de error */}
         <Route path="*" element={<NotFoundPage />} />
+      </Route>
+
+      {/* Panel de administración: solo administradores, con su propio marco (sin cabecera ni pie de la tienda) */}
+      <Route element={<ProtectedRoute adminOnly />}>
+        <Route path="admin" element={<AdminLayout />}>
+          <Route index element={<AdminComingSoonPage title="Resumen" />} />
+          <Route path="productos" element={<AdminComingSoonPage title="Productos" />} />
+          <Route path="categorias" element={<AdminCategoriesPage />} />
+        </Route>
       </Route>
     </Routes>
   )

@@ -1,0 +1,172 @@
+/* Listado a la izquierda y formulario a la derecha */
+.admin-categories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ----- Mensajes ----- */
+.admin-categories__notice {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.admin-categories__notice--ok {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.admin-categories__notice--error {
+  background-color: #FDE7DF;     /* coral muy suave */
+  color: #A1401B;
+}
+
+/* ----- Tabla ----- */
+.admin-categories__list {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.admin-table th {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.admin-table td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-table tr.is-editing td {
+  background-color: var(--color-surface);
+}
+
+.admin-table__name {
+  font-weight: 600;
+}
+
+.admin-table__slug {
+  color: var(--color-text-muted);
+}
+
+.admin-table__number {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-table__actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right !important;
+}
+
+.admin-categories__empty,
+.admin-categories__hint {
+  margin: 0;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* Botones de icono (editar y borrar) */
+.icon-button {
+  width: 32px;
+  height: 32px;
+  margin-left: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-button:hover:not(:disabled) {
+  background-color: var(--color-primary-soft);
+}
+
+.icon-button--danger {
+  color: #C2502A;
+}
+
+.icon-button--danger:hover:not(:disabled) {
+  background-color: #FDE7DF;
+}
+
+.icon-button:disabled {
+  color: #B9C4BE;
+  background-color: var(--color-surface);
+  cursor: not-allowed;
+}
+
+/* ----- Formulario ----- */
+.admin-categories__form {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-categories__form h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Los campos son el FormField común; aquí solo se hacen algo más compactos
+   (afecta únicamente a este formulario, no al login ni al registro) */
+.admin-categories__form .field__input {
+  height: 44px;
+  font-size: 15px;
+}
+
+.admin-categories__submit {
+  justify-content: center;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-categories__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.admin-categories__cancel {
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.admin-categories__cancel:hover {
+  color: var(--color-primary-dark);
+}
+
+/* ----- Pantallas estrechas: el formulario pasa arriba ----- */
+@media (max-width: 1100px) {
+  .admin-categories {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-categories__form {
+    order: -1;
+  }
+}

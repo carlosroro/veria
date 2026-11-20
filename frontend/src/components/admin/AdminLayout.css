@@ -1,0 +1,173 @@
+/* ===== Marco del panel de administración ===== */
+.admin {
+  --admin-bg: #F4F6F4;          /* gris verdoso muy claro del mockup */
+  --admin-sidebar-width: 230px;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--admin-bg);
+}
+
+/* ----- Cabecera ----- */
+.admin__header {
+  height: 64px;
+  padding: 0 28px;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin__logo {
+  height: 40px;
+  width: auto;
+  max-width: none;   /* que no se encoja ni se deforme en pantallas estrechas */
+}
+
+.admin__badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: var(--color-primary-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+}
+
+.admin__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.admin__store-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ----- Menú lateral + contenido ----- */
+.admin__body {
+  flex: 1;
+  display: flex;
+}
+
+.admin__sidebar {
+  width: var(--admin-sidebar-width);
+  flex-shrink: 0;
+  padding: 24px 14px;
+  background-color: var(--color-primary-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin__sidebar-title {
+  padding: 0 12px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.admin__nav-link {
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.admin__nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+}
+
+/* NavLink añade "active" en la sección actual */
+.admin__nav-link.active {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.admin__main {
+  flex: 1;
+  min-width: 0;     /* deja que las tablas se adapten en vez de desbordar */
+  padding: 28px 36px 48px;
+}
+
+/* ----- Piezas comunes de las pantallas del panel ----- */
+.admin-page__breadcrumb {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.admin-page__breadcrumb a {
+  color: var(--color-text-muted);
+}
+
+.admin-page__breadcrumb [aria-current='page'] {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.admin-page__title {
+  margin: 4px 0 24px;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.admin-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+/* ----- Móvil: el menú lateral pasa arriba, en horizontal ----- */
+@media (max-width: 900px) {
+  .admin__header {
+    padding: 0 16px;
+  }
+
+  .admin__store-link span,
+  .admin__badge {
+    display: none;
+  }
+
+  .admin__body {
+    flex-direction: column;
+  }
+
+  .admin__sidebar {
+    width: auto;
+    padding: 10px 12px;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .admin__sidebar-title {
+    display: none;
+  }
+
+  .admin__main {
+    padding: 20px 16px 40px;
+  }
+}
