@@ -1,11 +1,13 @@
 import { Link, NavLink } from 'react-router'
 import { useAuth } from '../../context/AuthContext'
+import { useCart } from '../../context/CartContext'
 import AccountMenu from './AccountMenu'
 import logo from '../../assets/veria-logo.png'
 import './Header.css'
 
 function Header() {
   const { user, loading } = useAuth()
+  const { count } = useCart()
 
   return (
     <header className="header">
@@ -37,14 +39,18 @@ function Header() {
             </NavLink>
           ))}
 
-          <Link to="/cesta" className="header__cart">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 4h2l2.4 11h11.2L21 7H6.2" />
-              <circle cx="9" cy="19.5" r="1.4" />
-              <circle cx="17" cy="19.5" r="1.4" />
-            </svg>
+          <NavLink to="/cesta" className="header__cart" aria-label={`Cesta, ${count} productos`}>
+            <span className="header__cart-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 4h2l2.4 11h11.2L21 7H6.2" />
+                <circle cx="9" cy="19.5" r="1.4" />
+                <circle cx="17" cy="19.5" r="1.4" />
+              </svg>
+              {/* Solo se muestra si hay algo en la cesta */}
+              {count > 0 && <span className="header__cart-count">{count}</span>}
+            </span>
             Cesta
-          </Link>
+          </NavLink>
         </div>
       </div>
     </header>
