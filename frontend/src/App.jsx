@@ -11,6 +11,7 @@ import RegisterPage from './pages/RegisterPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import MyOrdersPage from './pages/MyOrdersPage'
+import CheckoutPage from './pages/CheckoutPage'
 import AdminLayout from './components/admin/AdminLayout'
 import AdminComingSoonPage from './pages/admin/AdminComingSoonPage'
 import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
@@ -32,6 +33,7 @@ function App() {
         {/* Solo con sesión iniciada */}
         <Route element={<ProtectedRoute />}>
           <Route path="mis-pedidos" element={<MyOrdersPage />} />
+          <Route path="tramitar-pedido" element={<CheckoutPage />} />
         </Route>
 
         {/* Cualquier otra dirección → página de error */}
