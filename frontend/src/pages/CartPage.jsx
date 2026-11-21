@@ -8,14 +8,18 @@ import './CartPage.css'
 
 function CartPage() {
   const { user, loading } = useAuth()
-  const { items, count, subtotal } = useCart()
+  // loading se renombra a cartLoading porque ya hay un loading de useAuth
+  const { items, count, subtotal, loading: cartLoading } = useCart()
 
   return (
     <>
       <PageHeader title="Tu cesta" current="Cesta" />
 
       <div className="container cart">
-        {items.length === 0 ? (
+        {/* Con sesión, mientras llega la cesta del servidor, para que no se vea "vacía" un instante */}
+        {cartLoading ? (
+          <p className="cart__loading">Cargando tu cesta…</p>
+        ) : items.length === 0 ? (
           <div className="cart-empty">
             <span className="cart-empty__icon">
               <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
