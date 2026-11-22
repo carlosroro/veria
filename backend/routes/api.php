@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
 
 // Catálogo (público)
@@ -34,6 +35,9 @@ Route::middleware('auth:sanctum')->group(function () {
     // ===== Pedidos =====
     Route::post('/orders', [OrderController::class, 'store']);
     Route::get('/orders/{order}', [OrderController::class, 'show']);
+
+    // ===== Pago =====
+    Route::post('/orders/{order}/pay', [PaymentController::class, 'store']);
 });
 
 // ===== Panel de administración: solo role = admin =====
