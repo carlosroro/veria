@@ -19,6 +19,8 @@
   --color-accent-text: #5A2A16;    /* texto de los avisos */
   --color-disabled: #B8C9C0;       /* botones desactivados */
   --color-placeholder: #8FBFA8;    /* icono de imagen cuando no hay foto */
+  --color-warning-soft: #FBEBC8;   /* amarillo suave: avisos informativos */
+  --color-warning-text: #4A3608;   /* texto de los avisos informativos */
 
   /* Maquetación */
   --max-width: 1360px;             /* ancho máximo del contenido */

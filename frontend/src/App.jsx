@@ -13,6 +13,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import MyOrdersPage from './pages/MyOrdersPage'
 import CheckoutPage from './pages/CheckoutPage'
 import PaymentPage from './pages/PaymentPage'
+import OrderConfirmationPage from './pages/OrderConfirmationPage'
 import AdminLayout from './components/admin/AdminLayout'
 import AdminComingSoonPage from './pages/admin/AdminComingSoonPage'
 import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
@@ -36,6 +37,7 @@ function App() {
           <Route path="mis-pedidos" element={<MyOrdersPage />} />
           <Route path="tramitar-pedido" element={<CheckoutPage />} />
           <Route path="pago/:orderId" element={<PaymentPage />} />
+          <Route path="pedido/:orderId/confirmacion" element={<OrderConfirmationPage />} />
         </Route>
 
         {/* Cualquier otra dirección → página de error */}

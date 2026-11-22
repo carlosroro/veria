@@ -160,17 +160,28 @@ export function CartProvider({ children }) {
     if (user) sendToServer('DELETE', `/cart/items/${id}`)
   }
 
-  // Solo vacía lo que se ve. Con sesión, la tabla cart_items la vaciará
+  // Solo vacía lo que se ve. Con sesión, la tabla cart_items la vacía
   // el servidor al confirmarse el pago
   function clearCart() {
     setItems([])
+  }
+
+  // Vuelve a pedir la cesta al servidor (por ejemplo, después de pagar,
+  // cuando es el servidor el que ha quitado los productos comprados)
+  function reloadCart() {
+    if (!user) return Promise.resolve()
+
+    const userId = user.id
+    return apiGet('/cart')
+      .then((cart) => setServerCart({ userId, items: cart }))
+      .catch(() => {})
   }
 
   // Datos derivados: se calculan a partir de items, no se guardan aparte
   const count = items.reduce((sum, item) => sum + item.quantity, 0)
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
-  const value = { items, count, subtotal, loading, addItem, updateQuantity, removeItem, clearCart }
+  const value = { items, count, subtotal, loading, addItem, updateQuantity, removeItem, clearCart, reloadCart }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
