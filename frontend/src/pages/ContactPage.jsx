@@ -42,7 +42,7 @@ const CONTACT_ITEMS = [
   },
 ]
 
-// Dirección que se busca en Google Maps ("Córdoba, España": hay otra Arcos de la Frontera en Cádiz)
+// Dirección que se busca en Google Maps ("Córdoba, España")
 const MAP_ADDRESS = 'Calle Arcos de la Frontera 1, 14014 Córdoba, España'
 
 function ContactPage() {

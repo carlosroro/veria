@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CartController;
+use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
 
 // Catálogo (público)
@@ -29,6 +30,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/cart/items/{product}', [CartController::class, 'update']);
     Route::delete('/cart/items/{product}', [CartController::class, 'destroy']);
     Route::post('/cart/merge', [CartController::class, 'merge']);
+
+    // ===== Pedidos =====
+    Route::post('/orders', [OrderController::class, 'store']);
+    Route::get('/orders/{order}', [OrderController::class, 'show']);
 });
 
 // ===== Panel de administración: solo role = admin =====
