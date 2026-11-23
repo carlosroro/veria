@@ -33,6 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/cart/merge', [CartController::class, 'merge']);
 
     // ===== Pedidos =====
+    Route::get('/orders', [OrderController::class, 'index']);   // Mis pedidos
     Route::post('/orders', [OrderController::class, 'store']);
     Route::get('/orders/{order}', [OrderController::class, 'show']);
 

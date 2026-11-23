@@ -12,6 +12,18 @@ use Illuminate\Validation\Rule;
 
 class OrderController extends Controller
 {
+    // GET /api/orders
+    // Mis pedidos: solo los del usuario conectado, del más reciente al más antiguo
+    public function index(Request $request): JsonResponse
+    {
+        $orders = $request->user()->orders()
+            ->with('items.product')            // líneas y productos en la misma consulta
+            ->latest()->latest('id')           // si dos pedidos tienen la misma fecha, el id desempata
+            ->get();
+
+        return response()->json(OrderResource::collection($orders));
+    }
+
     // POST /api/orders
     // Crea un pedido pendiente a partir de la cesta guardada en el servidor
     public function store(Request $request): JsonResponse
