@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { apiGet } from '../services/api'
+import { useCart } from '../context/CartContext'
 import NotFoundPage from './NotFoundPage'
 import './ProductDetailPage.css'
 import { formatPrice } from '../utils/format'
@@ -13,9 +14,11 @@ function ProductDetailPage() {
 }
 
 function ProductDetail({ slug }) {
+  const { items, addItem } = useCart()
   const [product, setProduct] = useState(null)
   const [notFound, setNotFound] = useState(false)
   const [quantity, setQuantity] = useState(1)
+  const [added, setAdded] = useState(0)   // unidades recién añadidas (0 = no mostrar aviso)
 
   // Pide el producto al mostrarse la página
   useEffect(() => {
@@ -29,12 +32,25 @@ function ProductDetail({ slug }) {
 
   const inStock = product.stock > 0
 
-  // La cantidad va de 1 al stock disponible
-  const decrease = () => setQuantity((q) => Math.max(1, q - 1))
-  const increase = () => setQuantity((q) => Math.min(product.stock, q + 1))
+  // Unidades que ya están en la cesta y las que aún se pueden añadir
+  const inCart = items.find((item) => item.id === product.id)?.quantity ?? 0
+  const available = Math.max(0, product.stock - inCart)
+  const canAdd = available > 0
 
-  // TODO: conectar con la cesta cuando esté hecha (fase 3)
-  const addToCart = () => {}
+  // La cantidad elegida va de 1 a lo que aún se puede añadir
+  const selected = canAdd ? Math.min(quantity, available) : 0
+  // Con función (q => …): cada pulsación parte del valor más reciente, aunque se pulse muy rápido
+  const decrease = () => setQuantity((q) => Math.max(1, Math.min(q, available) - 1))
+  const increase = () => setQuantity((q) => Math.min(available, Math.min(q, available) + 1))
+
+  function addToCart() {
+    const count = addItem(product, selected)   // devuelve las unidades añadidas
+    if (count > 0) {
+      setAdded(count)
+      setQuantity(1)
+      setTimeout(() => setAdded(0), 4000)      // el aviso desaparece solo
+    }
+  }
 
   return (
     <div className="product-detail">
@@ -77,22 +93,45 @@ function ProductDetail({ slug }) {
               {inStock ? 'Disponible' : 'Agotado'}
             </p>
 
-            {/* Cantidad y botón de añadir (desactivados si no hay stock) */}
+            {/* Cantidad y botón de añadir (desactivados si no hay stock o ya está todo en la cesta) */}
             <div className="product-detail__buy">
               <div className="product-detail__quantity">
-                <button type="button" onClick={decrease} disabled={!inStock || quantity <= 1} aria-label="Quitar uno">−</button>
-                <span aria-live="polite">{inStock ? quantity : 0}</span>
-                <button type="button" onClick={increase} disabled={!inStock || quantity >= product.stock} aria-label="Añadir uno">+</button>
+                <button type="button" onClick={decrease} disabled={!canAdd || selected <= 1} aria-label="Quitar uno">−</button>
+                <span aria-live="polite">{selected}</span>
+                <button type="button" onClick={increase} disabled={!canAdd || selected >= available} aria-label="Añadir uno">+</button>
               </div>
 
-              <button type="button" className="btn btn--primary" onClick={addToCart} disabled={!inStock}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3 4h2l2.4 11h11.2L21 7H6.2" />
-                  <circle cx="9" cy="19.5" r="1.4" />
-                  <circle cx="17" cy="19.5" r="1.4" />
-                </svg>
-                Añadir a la cesta
+              <button type="button" className="btn btn--primary" onClick={addToCart} disabled={!canAdd}>
+                {added > 0 ? (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12l5 5L20 7" />
+                  </svg>
+                ) : (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3 4h2l2.4 11h11.2L21 7H6.2" />
+                    <circle cx="9" cy="19.5" r="1.4" />
+                    <circle cx="17" cy="19.5" r="1.4" />
+                  </svg>
+                )}
+                {added > 0 ? 'Añadido' : 'Añadir a la cesta'}
               </button>
+            </div>
+
+            {/* Aviso tras añadir, o información de lo que ya hay en la cesta */}
+            <div className="product-detail__cart-info" role="status">
+              {added > 0 ? (
+                <p className="product-detail__added">
+                  Has añadido {added} {added === 1 ? 'unidad' : 'unidades'} a la cesta.{' '}
+                  <Link to="/cesta">Ver cesta</Link>
+                </p>
+              ) : inStock && inCart > 0 && (
+                <p className="product-detail__in-cart">
+                  {canAdd
+                    ? `Ya tienes ${inCart} en la cesta.`
+                    : `Ya tienes en la cesta todas las unidades disponibles (${inCart}).`}{' '}
+                  <Link to="/cesta">Ver cesta</Link>
+                </p>
+              )}
             </div>
 
             {/* Formas de entrega */}
