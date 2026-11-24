@@ -17,6 +17,7 @@ import OrderConfirmationPage from './pages/OrderConfirmationPage'
 import AdminLayout from './components/admin/AdminLayout'
 import AdminComingSoonPage from './pages/admin/AdminComingSoonPage'
 import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
+import AdminProductsPage from './pages/admin/AdminProductsPage'
 
 function App() {
   return (
@@ -48,7 +49,10 @@ function App() {
       <Route element={<ProtectedRoute adminOnly />}>
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<AdminComingSoonPage title="Resumen" />} />
-          <Route path="productos" element={<AdminComingSoonPage title="Productos" />} />
+          <Route path="productos" element={<AdminProductsPage />} />
+          {/* Formulario de producto: pendiente (siguiente rama) */}
+          <Route path="productos/nuevo" element={<AdminComingSoonPage title="Nuevo producto" />} />
+          <Route path="productos/:id/editar" element={<AdminComingSoonPage title="Editar producto" />} />
           <Route path="categorias" element={<AdminCategoriesPage />} />
         </Route>
       </Route>
