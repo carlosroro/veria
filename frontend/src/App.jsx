@@ -18,6 +18,7 @@ import AdminLayout from './components/admin/AdminLayout'
 import AdminComingSoonPage from './pages/admin/AdminComingSoonPage'
 import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
 import AdminProductsPage from './pages/admin/AdminProductsPage'
+import AdminProductFormPage from './pages/admin/AdminProductFormPage'
 
 function App() {
   return (
@@ -50,9 +51,8 @@ function App() {
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<AdminComingSoonPage title="Resumen" />} />
           <Route path="productos" element={<AdminProductsPage />} />
-          {/* Formulario de producto: pendiente (siguiente rama) */}
-          <Route path="productos/nuevo" element={<AdminComingSoonPage title="Nuevo producto" />} />
-          <Route path="productos/:id/editar" element={<AdminComingSoonPage title="Editar producto" />} />
+          <Route path="productos/nuevo" element={<AdminProductFormPage />} />
+          <Route path="productos/:id/editar" element={<AdminProductFormPage />} />
           <Route path="categorias" element={<AdminCategoriesPage />} />
         </Route>
       </Route>

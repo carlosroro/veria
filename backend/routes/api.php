@@ -46,9 +46,12 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     // Categorías: listado, alta, edición y borrado (solo si no tienen productos)
     Route::apiResource('categories', AdminCategoryController::class)->except('show');
 
-    // Productos: listado (también los desactivados), activar/desactivar y borrado
-    // (solo si no aparecen en ningún pedido)
+    // Productos: listado (también los desactivados), alta y edición con imagen,
+    // activar/desactivar y borrado (solo si no aparecen en ningún pedido)
     Route::get('/products', [AdminProductController::class, 'index']);
+    Route::post('/products', [AdminProductController::class, 'store']);
+    Route::get('/products/{product}', [AdminProductController::class, 'show']);
+    Route::put('/products/{product}', [AdminProductController::class, 'update']);
     Route::patch('/products/{product}/active', [AdminProductController::class, 'updateActive']);
     Route::delete('/products/{product}', [AdminProductController::class, 'destroy']);
 });

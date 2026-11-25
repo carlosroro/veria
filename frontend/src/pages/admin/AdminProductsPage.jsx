@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { apiGet, apiSend } from '../../services/api'
 import { formatPrice } from '../../utils/format'
 import './AdminProductsPage.css'
@@ -12,7 +12,9 @@ function AdminProductsPage() {
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
-  const [notice, setNotice] = useState(null)      // { type: 'ok' | 'error', text }
+  // Aviso al volver del formulario ("… se ha guardado") o tras una acción de la lista
+  const location = useLocation()
+  const [notice, setNotice] = useState(location.state?.notice ?? null)   // { type: 'ok' | 'error', text }
   const [busyId, setBusyId] = useState(null)      // producto con una acción en curso
 
   // Filtros (se aplican aquí mismo, sin volver a pedir la lista)

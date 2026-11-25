@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -136,5 +137,136 @@ class AdminProductTest extends TestCase
             ->assertConflict();   // 409
 
         $this->assertModelExists($product);
+    }
+
+    // ===== Alta y edición =====
+
+    // Imagen PNG real de 1x1 píxel (no hace falta la extensión GD para crearla)
+    private function fakeImage(string $name = 'foto.png'): UploadedFile
+    {
+        return UploadedFile::fake()->createWithContent(
+            $name,
+            base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==')
+        );
+    }
+
+    private function validData(array $overrides = []): array
+    {
+        return array_merge([
+            'category_id' => Category::factory()->create()->id,
+            'name' => 'Aceite de oliva virgen extra',
+            'slug' => '',
+            'description' => 'Aceite de primera presión en frío.',
+            'format' => '1 L',
+            'price' => '8.95',
+            'stock' => '25',
+            'active' => '1',
+        ], $overrides);
+    }
+
+    public function test_admin_sees_one_product_to_edit_it(): void
+    {
+        $product = Product::factory()->create(['name' => 'Arroz']);
+
+        $this->actingAs($this->admin())
+            ->getJson("/api/admin/products/{$product->id}")
+            ->assertOk()
+            ->assertJsonPath('name', 'Arroz')
+            ->assertJsonPath('category.id', $product->category_id);
+    }
+
+    public function test_admin_creates_a_product_with_an_image(): void
+    {
+        Storage::fake('public');
+
+        $response = $this->actingAs($this->admin())
+            ->post('/api/admin/products', $this->validData(['image' => $this->fakeImage()]), ['Accept' => 'application/json'])
+            ->assertCreated()
+            ->assertJsonPath('slug', 'aceite-de-oliva-virgen-extra')   // generado a partir del nombre
+            ->assertJsonPath('price', '8.95')
+            ->assertJsonPath('active', true);
+
+        $product = Product::find($response->json('id'));
+        $this->assertStringStartsWith('products/', $product->image);
+        Storage::disk('public')->assertExists($product->image);
+    }
+
+    public function test_the_image_is_optional(): void
+    {
+        $this->actingAs($this->admin())
+            ->postJson('/api/admin/products', $this->validData())
+            ->assertCreated()
+            ->assertJsonPath('image', null);
+    }
+
+    public function test_create_validates_the_fields(): void
+    {
+        Product::factory()->create(['slug' => 'repetido']);
+
+        $this->actingAs($this->admin())
+            ->postJson('/api/admin/products', [
+                'category_id' => 999,
+                'name' => '',
+                'slug' => 'repetido',
+                'price' => '-1',
+                'stock' => '2.5',
+                'active' => '1',
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['category_id', 'name', 'slug', 'price', 'stock']);
+    }
+
+    public function test_only_images_are_accepted(): void
+    {
+        $this->actingAs($this->admin())
+            ->post('/api/admin/products', $this->validData([
+                'image' => UploadedFile::fake()->createWithContent('notas.txt', 'esto no es una imagen'),
+            ]), ['Accept' => 'application/json'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['image']);
+    }
+
+    public function test_admin_edits_a_product_and_replaces_its_image(): void
+    {
+        Storage::fake('public');
+        $oldPath = 'products/antigua.jpg';
+        Storage::disk('public')->put($oldPath, 'imagen antigua');
+        $product = Product::factory()->create(['slug' => 'aceite', 'image' => $oldPath]);
+
+        // Como hace el formulario: POST con _method=PUT para poder enviar el archivo
+        $this->actingAs($this->admin())
+            ->post("/api/admin/products/{$product->id}", $this->validData([
+                '_method' => 'PUT',
+                'slug' => 'aceite',          // puede repetir su propio slug
+                'price' => '9.50',
+                'active' => '0',
+                'image' => $this->fakeImage(),
+            ]), ['Accept' => 'application/json'])
+            ->assertOk()
+            ->assertJsonPath('price', '9.50')
+            ->assertJsonPath('active', false);
+
+        $product->refresh();
+        $this->assertNotSame($oldPath, $product->image);
+        Storage::disk('public')->assertExists($product->image);
+        Storage::disk('public')->assertMissing($oldPath);   // la anterior se borra
+    }
+
+    public function test_editing_without_a_new_image_keeps_the_current_one(): void
+    {
+        $product = Product::factory()->create(['image' => 'products/actual.jpg']);
+
+        $this->actingAs($this->admin())
+            ->putJson("/api/admin/products/{$product->id}", $this->validData(['name' => 'Otro nombre']))
+            ->assertOk()
+            ->assertJsonPath('name', 'Otro nombre')
+            ->assertJsonPath('image', 'products/actual.jpg');
+    }
+
+    public function test_normal_users_cannot_create_products(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->postJson('/api/admin/products', $this->validData())
+            ->assertForbidden();
     }
 }
