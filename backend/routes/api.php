@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Api\Admin\SummaryController as AdminSummaryController;
 
 // Catálogo (público)
 Route::get('/categories', [CategoryController::class, 'index']);
@@ -42,6 +43,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
 // ===== Panel de administración: solo role = admin =====
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+    // Resumen: cifras del catálogo y productos con poco stock
+    Route::get('/summary', AdminSummaryController::class);
+
     // Categorías: listado, alta, edición y borrado (solo si no tienen productos)
     Route::apiResource('categories', AdminCategoryController::class)->except('show');
 });

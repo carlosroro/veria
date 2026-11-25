@@ -147,6 +147,11 @@
     padding: 0 16px;
   }
 
+  /* Menos hueco entre "Ver la tienda" y el menú de la cuenta: que quepan en un móvil */
+  .admin__header-actions {
+    gap: 8px;
+  }
+
   .admin__store-link span,
   .admin__badge {
     display: none;
