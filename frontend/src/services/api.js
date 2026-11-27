@@ -54,3 +54,37 @@ export async function apiSend(method, path, body, retry = true) {
 
   return data
 }
+
+// Envía un formulario con archivos (FormData), p. ej. un producto con su imagen.
+// No se pone Content-Type: el navegador añade multipart/form-data con su separador.
+// Responde y lanza errores igual que apiSend.
+export async function apiSendForm(path, formData, retry = true) {
+  if (!getCookie('XSRF-TOKEN')) {
+    await fetch('/sanctum/csrf-cookie')
+  }
+
+  const res = await fetch(`/api${path}`, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'X-XSRF-TOKEN': getCookie('XSRF-TOKEN') ?? '',
+    },
+    body: formData,
+  })
+
+  if (res.status === 419 && retry) {
+    await fetch('/sanctum/csrf-cookie')
+    return apiSendForm(path, formData, false)
+  }
+
+  const data = await res.json().catch(() => null)
+
+  if (!res.ok) {
+    const error = new Error(data?.message ?? `Error ${res.status}`)
+    error.status = res.status
+    error.data = data
+    throw error
+  }
+
+  return data
+}

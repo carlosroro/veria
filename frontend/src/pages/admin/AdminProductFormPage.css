@@ -1,0 +1,156 @@
+/* Datos a la izquierda; imagen, visibilidad y botones a la derecha */
+.product-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.product-form__message {
+  color: var(--color-text-muted);
+}
+
+.product-form__card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.product-form__card h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Los campos son el FormField común; aquí solo se hacen algo más compactos
+   (afecta únicamente a este formulario) */
+.product-form .field__input {
+  height: 44px;
+  font-size: 15px;
+}
+
+.product-form .product-form__textarea {
+  height: auto;
+  min-height: 120px;
+  padding: 10px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* Dos campos en la misma fila */
+.product-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+/* ----- Columna derecha ----- */
+.product-form__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.product-form__image {
+  aspect-ratio: 1;
+  border: 2px dashed var(--color-border-strong);
+  border-radius: 12px;
+  background-color: var(--color-primary-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-primary-dark);
+  overflow: hidden;
+}
+
+.product-form__image.has-image {
+  border-style: solid;
+  border-color: var(--color-border);
+  background-color: var(--color-white);
+}
+
+.product-form__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-form__image-hint,
+.product-form__file-name,
+.product-form__check-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.product-form__image-hint {
+  margin-top: -6px;
+  text-align: center;
+}
+
+.product-form__file-name {
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.product-form__file {
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Que se vea el foco del teclado aunque el input esté oculto */
+.product-form__file:focus-within {
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.product-form__check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.product-form__check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.product-form__submit {
+  height: 48px;
+  justify-content: center;
+  border: none;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.product-form__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.product-form__cancel {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ----- Pantallas estrechas: una sola columna ----- */
+@media (max-width: 1000px) {
+  .product-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .product-form__row {
+    grid-template-columns: 1fr;
+  }
+}
