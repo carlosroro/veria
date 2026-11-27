@@ -102,7 +102,7 @@ function AdminCategoriesPage() {
       <h1 className="admin-page__title">Categorías</h1>
 
       {notice && (
-        <p className={`admin-categories__notice admin-categories__notice--${notice.type}`} role="status">
+        <p className={`admin-notice admin-notice--${notice.type}`} role="status">
           {notice.text}
         </p>
       )}

@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Api\Admin\SummaryController as AdminSummaryController;
+use App\Http\Controllers\Api\Admin\ProductController as AdminProductController;
 
 // Catálogo (público)
 Route::get('/categories', [CategoryController::class, 'index']);
@@ -48,4 +49,13 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
 
     // Categorías: listado, alta, edición y borrado (solo si no tienen productos)
     Route::apiResource('categories', AdminCategoryController::class)->except('show');
+
+    // Productos: listado (también los desactivados), alta y edición con imagen,
+    // activar/desactivar y borrado (solo si no aparecen en ningún pedido)
+    Route::get('/products', [AdminProductController::class, 'index']);
+    Route::post('/products', [AdminProductController::class, 'store']);
+    Route::get('/products/{product}', [AdminProductController::class, 'show']);
+    Route::put('/products/{product}', [AdminProductController::class, 'update']);
+    Route::patch('/products/{product}/active', [AdminProductController::class, 'updateActive']);
+    Route::delete('/products/{product}', [AdminProductController::class, 'destroy']);
 });

@@ -15,9 +15,10 @@ import CheckoutPage from './pages/CheckoutPage'
 import PaymentPage from './pages/PaymentPage'
 import OrderConfirmationPage from './pages/OrderConfirmationPage'
 import AdminLayout from './components/admin/AdminLayout'
-import AdminComingSoonPage from './pages/admin/AdminComingSoonPage'
 import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
 import AdminSummaryPage from './pages/admin/AdminSummaryPage'
+import AdminProductsPage from './pages/admin/AdminProductsPage'
+import AdminProductFormPage from './pages/admin/AdminProductFormPage'
 
 function App() {
   return (
@@ -49,7 +50,9 @@ function App() {
       <Route element={<ProtectedRoute adminOnly />}>
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<AdminSummaryPage />} />
-          <Route path="productos" element={<AdminComingSoonPage title="Productos" />} />
+          <Route path="productos" element={<AdminProductsPage />} />
+          <Route path="productos/nuevo" element={<AdminProductFormPage />} />
+          <Route path="productos/:id/editar" element={<AdminProductFormPage />} />
           <Route path="categorias" element={<AdminCategoriesPage />} />
         </Route>
       </Route>

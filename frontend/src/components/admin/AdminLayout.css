@@ -141,6 +141,101 @@
   border-radius: 14px;
 }
 
+/* ----- Avisos, tablas y botones de icono: los usan varias pantallas del panel ----- */
+.admin-notice {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.admin-notice--ok {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.admin-notice--error {
+  background-color: #FDE7DF;     /* coral muy suave */
+  color: #A1401B;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.admin-table th {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.admin-table td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-table tr.is-editing td {
+  background-color: var(--color-surface);
+}
+
+.admin-table__name {
+  font-weight: 600;
+}
+
+.admin-table__slug {
+  color: var(--color-text-muted);
+}
+
+.admin-table__number {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-table__actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right !important;
+}
+
+/* Botones de icono (editar y borrar) */
+.icon-button {
+  width: 32px;
+  height: 32px;
+  margin-left: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-button:hover:not(:disabled) {
+  background-color: var(--color-primary-soft);
+}
+
+.icon-button--danger {
+  color: #C2502A;
+}
+
+.icon-button--danger:hover:not(:disabled) {
+  background-color: #FDE7DF;
+}
+
+.icon-button:disabled {
+  color: #B9C4BE;
+  background-color: var(--color-surface);
+  cursor: not-allowed;
+}
+
 /* ----- Móvil: el menú lateral pasa arriba, en horizontal ----- */
 @media (max-width: 900px) {
   .admin__header {
