@@ -40,7 +40,7 @@
   flex-direction: column;
   gap: 10px;
   font-size: 15px;
-  color: var(--color-primary-soft);   /* textos informativos en verde suave */
+  color: var(--color-white);
 }
 
 .footer__title {

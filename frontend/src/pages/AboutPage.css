@@ -38,20 +38,21 @@
   color: var(--color-text-soft);
 }
 
-/* Hueco de imagen hasta tener la foto real */
+/* Foto de la tienda: rellena el hueco entero, recortándose si hace falta */
 .about__image {
+  position: relative;
   min-height: 380px;
   border-radius: 20px;
-  background-color: color-mix(in srgb, var(--color-primary-soft) 50%, var(--color-white)); /* verde muy suave */
-  border: 1px solid var(--color-border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-primary-dark);
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.about__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ===== Lo que nos mueve ===== */

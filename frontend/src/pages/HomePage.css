@@ -1,17 +1,3 @@
-/* ===== Huecos de imagen pendientes ===== */
-.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  border-radius: 24px;
-  background-color: var(--color-bg);
-  border: 2px dashed #8FBFA8;
-  color: #4F8A71;
-  font-weight: 600;
-  text-align: center;
-}
-
 /* ===== Cabecera de la portada ===== */
 .home-hero {
   background-color: var(--color-primary-soft);
@@ -22,8 +8,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 48px;
-  padding-top: 64px;
-  padding-bottom: 64px;
+  padding-top: 56px;
+  padding-bottom: 56px;
 }
 
 .home-hero__text {
@@ -63,9 +49,15 @@
   margin-top: 8px;
 }
 
+/* Foto vertical (bolsa de la compra), como una tarjeta a la derecha */
 .home-hero__image {
   flex: 1 1 420px;
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin-left: auto;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--color-primary-dark) 15%, transparent);
 }
 
 /* ===== Secciones ===== */
@@ -102,8 +94,8 @@
   margin: 32px 0 0;
   padding: 16px;
   border-radius: 12px;
-  background-color: #FDEBE3;
-  color: #8A3A1A;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-text);
 }
 
 /* ===== Categorías ===== */
@@ -138,7 +130,11 @@
   height: 88px;
   border-radius: 50%;
   background-color: var(--color-surface);
-  color: #4F8A71;
+  color: var(--color-primary);
+}
+
+.home-category:hover .home-category__icon {
+  background-color: var(--color-primary-soft);
 }
 
 .home-category__name {
@@ -188,7 +184,7 @@
 
 .home-step__text {
   margin: 0;
-  color: #4A4A4A;
+  color: var(--color-text-muted);
 }
 
 /* ===== Conoce Véria ===== */
@@ -200,12 +196,20 @@
   border-radius: 24px;
 }
 
-.home-about__image {
+/* Contenedor de la foto: la imagen lo rellena entera, recortándose si hace falta */
+.home-about__media {
+  position: relative;
   flex: 1 1 360px;
   min-height: 300px;
-  border: 0;
-  border-radius: 0;
   background-color: var(--color-surface);
+}
+
+.home-about__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .home-about__text {
@@ -233,6 +237,12 @@
 @media (max-width: 768px) {
   .home-hero__title {
     font-size: 40px;
+  }
+
+  /* La foto baja debajo del texto, centrada y algo más pequeña */
+  .home-hero__image {
+    max-width: none;
+    margin-left: 0;
   }
 
   .home-section__title {
