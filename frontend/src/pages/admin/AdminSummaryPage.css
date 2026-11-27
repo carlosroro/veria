@@ -1,0 +1,162 @@
+/* El título lleva debajo la frase de saludo: menos margen que en el resto de pantallas */
+.admin-summary__title {
+  margin-bottom: 6px;
+}
+
+.admin-summary__intro {
+  margin: 0 0 24px;
+  color: var(--color-text-soft);
+}
+
+/* ===== Cuatro tarjetas de cifras ===== */
+.admin-summary__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.admin-summary__stat {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-summary__stat-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-summary__stat-value {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+/* "Sin stock" en coral cuando hay alguno */
+.admin-summary__stat-value.is-alert {
+  color: #C2502A;
+}
+
+.admin-summary__stat-note {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ===== Tabla a la izquierda, accesos a la derecha ===== */
+.admin-summary__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.admin-summary__card-head {
+  padding: 16px 18px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-summary__low-stock h2,
+.admin-summary__shortcuts h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.admin-summary__see-all {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-summary__table-wrap {
+  position: relative;   /* el texto oculto "Acciones" se queda dentro y no ensancha la página */
+  overflow-x: auto;
+}
+
+.admin-summary__low-stock .admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-summary__low-stock .admin-table__actions a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-summary__empty {
+  margin: 0;
+  padding: 14px 18px 18px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* Pastilla con las unidades: roja si está agotado, naranja si queda poco */
+.admin-summary__stock {
+  display: inline-block;
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-summary__stock.is-low {
+  background-color: #FDF0DC;
+  color: #A8650A;
+}
+
+.admin-summary__stock.is-out {
+  background-color: #FDE7DF;
+  color: #C2502A;
+}
+
+/* ----- Accesos rápidos ----- */
+.admin-summary__shortcuts {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-summary__shortcuts .btn {
+  height: 44px;
+  padding: 0 16px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+/* ===== Pantallas estrechas ===== */
+@media (max-width: 1100px) {
+  .admin-summary__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-summary__columns {
+    grid-template-columns: minmax(0, 1fr);   /* la tabla se desplaza dentro de su tarjeta en vez de ensanchar la página */
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-summary__stat-value {
+    font-size: 30px;
+  }
+
+  /* En móvil no cabe todo: la categoría es lo menos necesario */
+  .admin-summary__category {
+    display: none;
+  }
+
+  .admin-summary__low-stock .admin-table th,
+  .admin-summary__low-stock .admin-table td {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
