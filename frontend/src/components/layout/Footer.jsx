@@ -29,8 +29,8 @@ function Footer() {
           <div className="footer__column">
             <span className="footer__title">Contacto</span>
             <span>C/Arcos de la Frontera, 1</span>
-            <span>+34 957 379 710</span>
-            <span>veria@gmail.com</span>
+            <a href="tel:+34957379710">+34 957 379 710</a>
+            <a href="mailto:veria@gmail.com">veria@gmail.com</a>
           </div>
         </div>
 

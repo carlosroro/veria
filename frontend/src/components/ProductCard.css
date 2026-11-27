@@ -13,14 +13,15 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 1 / 1;           /* siempre cuadrada */
-  background-color: var(--color-surface);
-  color: #8FBFA8;
+  background-color: var(--color-white);
+  color: var(--color-placeholder);
 }
 
 .product-card__image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 40px 20px 12px;
 }
 
 .product-card__badge {

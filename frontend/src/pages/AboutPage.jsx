@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import PageHeader from '../components/PageHeader'
+import storeImage from '../assets/home/tienda.png'
 import './AboutPage.css'
 
 // Valores de la tienda (sección "Lo que nos mueve")
@@ -57,14 +58,9 @@ function AboutPage() {
             </p>
           </div>
 
-          {/* Hueco para la foto de la tienda o del equipo (pendiente) */}
-          <div className="about__image" role="img" aria-label="Imagen de la tienda o del equipo">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <circle cx="9" cy="10" r="2" />
-              <path d="M21 16l-5-5-9 9" />
-            </svg>
-            <span>[Imagen de la tienda o del equipo]</span>
+          {/* Foto de la tienda (la misma que en la portada) */}
+          <div className="about__image">
+            <img src={storeImage} alt="Fachada de la tienda Véria en Córdoba" />
           </div>
         </section>
 

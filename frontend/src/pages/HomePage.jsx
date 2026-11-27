@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { apiGet } from '../services/api'
 import ProductCard from '../components/ProductCard'
+import CategoryIcon from '../components/CategoryIcon'
+import heroImage from '../assets/home/portada-cesta.png'
+import storeImage from '../assets/home/tienda.png'
 import './HomePage.css'
 
 // Contenido fijo de "Así de fácil"
@@ -56,9 +59,15 @@ function HomePage() {
               <a href="#como-funciona" className="btn btn--secondary">Cómo funciona</a>
             </div>
           </div>
-          <div className="home-hero__image placeholder" role="img" aria-label="Imagen de cabecera">
-            [Imagen de cabecera: cesta con productos frescos]
-          </div>
+          {/* width y height: el navegador reserva el hueco antes de que cargue la foto
+              y la página no "salta" al aparecer */}
+          <img
+            className="home-hero__image"
+            src={heroImage}
+            alt="Bolsa de la compra con verduras, fruta y pan"
+            width="600"
+            height="445"
+          />
         </div>
       </section>
 
@@ -79,12 +88,8 @@ function HomePage() {
               {categories.map((category) => (
                 // Cada categoría abre el catálogo ya filtrado por ella
                 <Link key={category.id} to={`/productos?categorias=${category.slug}`} className="home-category">
-                  <span className="home-category__icon" aria-hidden="true">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="3" y="4" width="18" height="16" rx="2" />
-                      <circle cx="9" cy="10" r="2" />
-                      <path d="M21 16l-5-5-9 9" />
-                    </svg>
+                  <span className="home-category__icon">
+                    <CategoryIcon slug={category.slug} />
                   </span>
                   <span className="home-category__name">{category.name}</span>
                 </Link>
@@ -132,14 +137,14 @@ function HomePage() {
         {/* ===== Conoce Véria ===== */}
         <section className="home-section home-section--last" aria-labelledby="t-conoce">
           <div className="home-about">
-            <div className="home-about__image placeholder" role="img" aria-label="Imagen de la tienda">
-              [Imagen de la tienda o del equipo]
+            <div className="home-about__media">
+              <img src={storeImage} alt="Fachada de la tienda Véria en Córdoba" />
             </div>
             <div className="home-about__text">
               <h2 id="t-conoce" className="home-section__title home-about__title">Conoce Véria</h2>
               <p>
-                [Breve presentación: quiénes sois, desde cuándo y qué os diferencia.
-                Dos o tres frases; el resto, en Quiénes somos.]
+                Véria nació como un supermercado de barrio en la calle Arcos de la Frontera, en Córdoba.
+                Buen producto, precios justos y trato cercano con cada vecino. Ahora, también online.
               </p>
               <Link to="/quienes-somos" className="btn btn--secondary">Quiénes somos →</Link>
             </div>
