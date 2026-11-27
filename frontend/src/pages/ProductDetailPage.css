@@ -116,13 +116,38 @@
 
 /* Cantidad y botón */
 .product-detail__buy {
-  margin: 24px 0;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--color-border);
+  margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
+}
+
+/* Aviso de la cesta, bajo el botón; la línea separadora va debajo */
+.product-detail__cart-info {
+  min-height: 22px;          /* reserva el hueco: el aviso no mueve lo de abajo */
+  margin: 12px 0 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+}
+
+.product-detail__cart-info p {
+  margin: 0;
+}
+
+.product-detail__added {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.product-detail__in-cart {
+  color: var(--color-text-soft);
+}
+
+.product-detail__cart-info a {
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 .product-detail__quantity {
