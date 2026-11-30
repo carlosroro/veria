@@ -1,0 +1,255 @@
+/* ===== Cabecera de la portada ===== */
+.home-hero {
+  background-color: var(--color-primary-soft);
+}
+
+.home-hero__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.home-hero__text {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-hero__kicker {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary-dark);
+}
+
+.home-hero__title {
+  margin: 0;
+  font-size: 60px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-primary-dark);
+}
+
+.home-hero__lead {
+  margin: 0;
+  max-width: 520px;
+  font-size: 20px;
+  color: var(--color-text-soft);
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* Foto vertical (bolsa de la compra), como una tarjeta a la derecha */
+.home-hero__image {
+  flex: 1 1 420px;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin-left: auto;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--color-primary-dark) 15%, transparent);
+}
+
+/* ===== Secciones ===== */
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 72px;
+}
+
+.home-section--last {
+  padding-bottom: 88px;
+}
+
+.home-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-section__title {
+  margin: 0;
+  font-size: 34px;
+}
+
+.home-section__more {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.home-error {
+  margin: 32px 0 0;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+/* ===== Categorías ===== */
+.home-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.home-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.home-category:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.home-category__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.home-category:hover .home-category__icon {
+  background-color: var(--color-primary-soft);
+}
+
+.home-category__name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ===== Novedades ===== */
+.home-products {
+  display: grid;
+  /* auto-fit: si hay pocos productos, las tarjetas se estiran para llenar la fila */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+/* ===== Así de fácil ===== */
+.home-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.home-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border-radius: 18px;
+  background-color: var(--color-bg);
+}
+
+.home-step__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.home-step__title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.home-step__text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ===== Conoce Véria ===== */
+.home-about {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border: 1px solid var(--color-primary-soft);
+  border-radius: 24px;
+}
+
+/* Contenedor de la foto: la imagen lo rellena entera, recortándose si hace falta */
+.home-about__media {
+  position: relative;
+  flex: 1 1 360px;
+  min-height: 300px;
+  background-color: var(--color-surface);
+}
+
+.home-about__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-about__text {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 48px;
+  background-color: var(--color-bg);
+  font-size: 18px;
+  color: var(--color-text-soft);
+}
+
+.home-about__text p {
+  margin: 0;
+}
+
+.home-about__title {
+  color: var(--color-primary-dark);
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  .home-hero__title {
+    font-size: 40px;
+  }
+
+  /* La foto baja debajo del texto, centrada y algo más pequeña */
+  .home-hero__image {
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .home-section__title {
+    font-size: 28px;
+  }
+
+  .home-about__text {
+    padding: 32px 24px;
+  }
+}

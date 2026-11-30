@@ -1,0 +1,157 @@
+.about {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 56px 40px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* ===== Nuestra historia ===== */
+.about__intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.about__eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.about__heading {
+  margin: 10px 0 16px;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.about__intro-text p {
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: var(--color-text-soft);
+}
+
+/* Foto de la tienda: rellena el hueco entero, recortándose si hace falta */
+.about__image {
+  position: relative;
+  min-height: 380px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.about__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== Lo que nos mueve ===== */
+.about__values-title {
+  margin: 0 0 24px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.about__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.about__card {
+  padding: 28px;
+  border-radius: 16px;
+  background-color: color-mix(in srgb, var(--color-primary-soft) 50%, var(--color-white)); /* verde muy suave */
+  border: 1px solid var(--color-border);
+}
+
+.about__card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about__card-title {
+  margin: 18px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.about__card-text {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+/* ===== Llamada a la acción ===== */
+.about__cta {
+  padding: 36px 40px;
+  border-radius: 20px;
+  background-color: var(--color-primary-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.about__cta-title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.about__cta-text {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+.about__cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 900px) {
+  .about__intro,
+  .about__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about__image {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 40px 20px 56px;
+    gap: 48px;
+  }
+
+  .about__heading {
+    font-size: 30px;
+  }
+
+  .about__cta {
+    padding: 28px 24px;
+  }
+}

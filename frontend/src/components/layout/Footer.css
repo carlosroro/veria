@@ -1,0 +1,81 @@
+.footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.footer__columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px 80px;
+}
+
+.footer__brand {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__name {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.footer__slogan {
+  color: var(--color-primary-soft);
+}
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-white);
+}
+
+.footer__title {
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+/* Enlaces del pie en blanco (sobre fondo verde) */
+.footer a {
+  color: var(--color-white);
+}
+
+.footer a:hover {
+  color: var(--color-primary-soft);
+}
+
+.footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--color-primary-soft);
+}
+
+.footer__legal {
+  display: flex;
+  gap: 20px;
+  color: var(--color-white);
+}
+
+@media (max-width: 768px) {
+  .footer__inner {
+    padding: 40px 20px 24px;
+  }
+}

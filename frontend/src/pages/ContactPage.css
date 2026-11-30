@@ -1,0 +1,146 @@
+.contact {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 40px 72px;
+}
+
+/* ===== Introducción ===== */
+.contact__intro {
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+
+.contact__heading {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.contact__text {
+  margin: 0;
+  font-size: 17px;
+  color: var(--color-text-soft);
+}
+
+/* ===== Datos y mapa ===== */
+.contact__body {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;   /* el mapa un poco más ancho que las tarjetas */
+  gap: 28px;
+}
+
+.contact__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact__item {
+  padding: 20px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background-color: var(--color-white);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.contact__icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact__item-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.contact__item-line {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+/* ===== Mapa ===== */
+.contact__location {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Marco redondeado con el mismo borde que las tarjetas de contacto */
+.contact__map {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  overflow: hidden;                         /* recorta las esquinas del iframe */
+  background-color: var(--color-primary-soft);
+}
+
+/* El iframe ocupa todo el marco, encima del aviso */
+.contact__map-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Solo se ve si el mapa no carga (sin conexión) */
+.contact__map-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.contact__map-link {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 900px) {
+  .contact__body {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__map {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: 36px 20px 56px;
+  }
+
+  .contact__heading {
+    font-size: 26px;
+  }
+}

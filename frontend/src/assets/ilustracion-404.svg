@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500">
+  <!-- Fondo -->
+  <path d="M84 330 C 66 200, 160 104, 284 116 C 366 56, 510 66, 570 146 C 668 166, 712 280, 700 380 C 690 470, 600 486, 360 486 C 150 486, 74 466, 76 410 C 77 380, 82 356, 84 330 Z" fill="#FAF9F5"/>
+
+  <!-- Suelos -->
+  <ellipse cx="370" cy="348" rx="290" ry="14" fill="#1C5A42" opacity="0.16"/>
+  <ellipse cx="420" cy="474" rx="270" ry="9" fill="#1C5A42" opacity="0.14"/>
+
+  <!-- Bolsa de papel volcada -->
+  <g>
+    <path d="M104 292 L192 276 L206 338 L118 350 Z" fill="#E3C79C"/>
+    <path d="M118 350 L206 338 L204 328 L116 340 Z" fill="#D6B583"/>
+    <path d="M134 300 L146 340 M158 296 L170 336" stroke="#D6B583" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="199" cy="307" rx="9" ry="32" transform="rotate(-12 199 307)" fill="#B8925B"/>
+    <g transform="rotate(-22 236 290)">
+      <rect x="200" y="281" width="76" height="20" rx="10" fill="#E0A866"/>
+      <path d="M216 286 L222 296 M232 286 L238 296 M248 286 L254 296" stroke="#C98A45" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <path d="M204 336 C 200 316, 212 304, 226 308 C 236 298, 252 304, 250 318 C 260 324, 254 340, 240 340 Z" fill="#3E9B72"/>
+    <path d="M214 338 C 214 324, 224 318, 234 322 C 244 322, 246 334, 238 340 Z" fill="#287A5A"/>
+    <circle cx="272" cy="333" r="11" fill="#F28B61"/>
+    <path d="M272 322 C 274 316, 279 314, 284 315 C 282 320, 278 322, 272 322 Z" fill="#3E9B72"/>
+    <circle cx="268" cy="329" r="2.5" fill="#FAF9F5" opacity="0.5"/>
+  </g>
+
+  <!-- Monitor -->
+  <g>
+    <rect x="248" y="118" width="224" height="158" rx="12" fill="#252525"/>
+    <rect x="260" y="130" width="200" height="134" rx="4" fill="#FAF9F5"/>
+    <rect x="272" y="144" width="5" height="5" fill="#97C9AF"/><rect x="272" y="156" width="5" height="5" fill="#97C9AF"/><rect x="282" y="150" width="5" height="5" fill="#97C9AF"/>
+    <rect x="272" y="240" width="5" height="5" fill="#97C9AF"/><rect x="282" y="250" width="5" height="5" fill="#97C9AF"/>
+    <rect x="442" y="150" width="5" height="5" fill="#97C9AF"/><rect x="432" y="162" width="5" height="5" fill="#97C9AF"/><rect x="442" y="246" width="5" height="5" fill="#97C9AF"/>
+    <path d="M360 152 L404 232 L316 232 Z" fill="none" stroke="#F28B61" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="355.5" y="174" width="9" height="32" rx="4.5" fill="#F28B61"/>
+    <circle cx="360" cy="219" r="5" fill="#F28B61"/>
+    <path d="M346 276 L374 276 L380 328 L340 328 Z" fill="#3A3A3A"/>
+    <rect x="306" y="326" width="108" height="10" rx="5" fill="#252525"/>
+  </g>
+
+  <!-- Rayo y carga -->
+  <polygon points="500,60 484,90 496,90 480,120 514,82 501,82 514,60" fill="#F28B61"/>
+  <circle cx="640" cy="104" r="15" fill="none" stroke="#8FBFA8" stroke-width="8" stroke-dasharray="6 4.5"/>
+  <circle cx="640" cy="104" r="5" fill="#8FBFA8"/>
+  <circle cx="676" cy="76" r="9" fill="none" stroke="#8FBFA8" stroke-width="5" stroke-dasharray="4 3" opacity="0.8"/>
+
+  <!-- Persona con portátil -->
+  <g>
+    <!-- Piernas y zapatos -->
+    <path d="M540 270 L559 270 L557 334 L542 334 Z" fill="#1C5A42"/>
+    <path d="M563 270 L582 270 L580 334 L565 334 Z" fill="#1C5A42"/>
+    <rect x="536" y="332" width="25" height="10" rx="5" fill="#252525"/>
+    <rect x="562" y="332" width="25" height="10" rx="5" fill="#252525"/>
+    <!-- Torso -->
+    <path d="M534 214 C 534 206, 540 202, 548 202 L 574 202 C 582 202, 588 206, 588 214 L 588 274 L 534 274 Z" fill="#287A5A"/>
+    <path d="M552 202 L561 214 L570 202 Z" fill="#FAF9F5"/>
+    <!-- Cuello y cabeza -->
+    <rect x="555" y="192" width="12" height="12" rx="3" fill="#E9B48F"/>
+    <circle cx="561" cy="178" r="18" fill="#F1C4A1"/>
+    <circle cx="543" cy="180" r="4" fill="#E9B48F"/>
+    <path d="M543 176 C 541 156, 560 150, 574 156 C 582 160, 582 170, 579 175 C 574 168, 562 166, 552 168 C 548 170, 545 173, 543 176 Z" fill="#252525"/>
+    <!-- Cara: confundida, mirando la pantalla del portátil -->
+    <circle cx="564" cy="181" r="2" fill="#252525"/>
+    <circle cx="574" cy="181" r="2" fill="#252525"/>
+    <path d="M561 174 L567 172 M572 172 L577 174.5" stroke="#252525" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M566 190 C 569 188, 572 189, 574 191" fill="none" stroke="#B4502A" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Brazos -->
+    <path d="M536 212 C 526 226, 524 240, 532 248" fill="none" stroke="#287A5A" stroke-width="11" stroke-linecap="round"/>
+    <path d="M586 212 C 594 226, 594 240, 586 248" fill="none" stroke="#287A5A" stroke-width="11" stroke-linecap="round"/>
+    <!-- Portátil (vemos la tapa por detrás) -->
+    <rect x="519" y="246" width="82" height="6" rx="3" fill="#9AA39E"/>
+    <path d="M524 248 L530 208 L594 208 L598 248 Z" fill="#E4EAE6"/>
+    <path d="M524 248 L530 208 L534 208 L528 248 Z" fill="#CFD8D3"/>
+    <!-- Símbolo de Véria en la tapa -->
+    <path d="M556 222 L561 233 L566 223" fill="none" stroke="#287A5A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M565.5 223.5 C 565.5 219, 568.5 216.5, 572 216 C 572 220, 569 223, 565.5 223.5 Z" fill="#F28B61"/>
+    <!-- Manos -->
+    <circle cx="531" cy="248" r="5.5" fill="#F1C4A1"/>
+    <circle cx="589" cy="248" r="5.5" fill="#F1C4A1"/>
+  </g>
+
+  <!-- Interrogaciones -->
+  <text x="150" y="214" font-family="Inter, sans-serif" font-size="52" font-weight="700" fill="#287A5A">?</text>
+  <text x="590" y="160" font-family="Inter, sans-serif" font-size="36" font-weight="700" fill="#287A5A">?</text>
+
+  <!-- Cable del monitor a la clavija (pasa por detrás del cono) -->
+  <path d="M412 331 C 450 334, 470 380, 500 420 C 520 446, 540 452, 560 450" fill="none" stroke="#252525" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Conos -->
+  <path d="M270 410 L290 466 L250 466 Z" fill="#F28B61"/>
+  <polygon points="262.9,430 277.1,430 279.6,440 260.4,440" fill="#FAF9F5"/>
+  <rect x="244" y="464" width="52" height="7" rx="2" fill="#D9663F"/>
+  <path d="M450 410 L470 466 L430 466 Z" fill="#F28B61"/>
+  <polygon points="442.9,430 457.1,430 459.6,440 440.4,440" fill="#FAF9F5"/>
+  <rect x="424" y="464" width="52" height="7" rx="2" fill="#D9663F"/>
+
+  <!-- Clavija desenchufada -->
+  <g>
+    <rect x="556" y="445" width="14" height="10" rx="3" fill="#3A3A3A"/>
+    <rect x="568" y="436" width="40" height="28" rx="9" fill="#E4EAE6"/>
+    <path d="M568 452 L608 452 L608 455 C 608 460, 604 464, 599 464 L 577 464 C 572 464, 568 460, 568 455 Z" fill="#CFD8D3"/>
+    <path d="M578 442 L578 458 M585 442 L585 458 M592 442 L592 458" stroke="#C3CCC7" stroke-width="2" stroke-linecap="round"/>
+    <rect x="606" y="438" width="7" height="24" rx="3" fill="#CFD8D3"/>
+    <rect x="607" y="433" width="5" height="4" rx="1" fill="#9AA39E"/>
+    <rect x="607" y="463" width="5" height="4" rx="1" fill="#9AA39E"/>
+    <rect x="613" y="441" width="15" height="6" rx="3" fill="#9AA39E"/>
+    <rect x="613" y="453" width="15" height="6" rx="3" fill="#9AA39E"/>
+  </g>
+  <!-- Chispas -->
+  <path d="M632 430 L638 420 M638 438 L648 432 M626 424 L624 412" stroke="#F28B61" stroke-width="3" stroke-linecap="round"/>
+  <!-- Regleta -->
+  <g>
+    <rect x="644" y="446" width="64" height="26" rx="8" fill="#1C5A42" opacity="0.12"/>
+    <rect x="642" y="442" width="64" height="26" rx="8" fill="#FFFFFF" stroke="#CFD8D3" stroke-width="2"/>
+    <circle cx="662" cy="455" r="9" fill="#E4EAE6"/>
+    <circle cx="658" cy="455" r="1.8" fill="#252525"/><circle cx="666" cy="455" r="1.8" fill="#252525"/>
+    <rect x="682" y="448" width="14" height="14" rx="3" fill="#F28B61"/>
+    <rect x="686" y="452" width="6" height="6" rx="1.5" fill="#FAF9F5" opacity="0.6"/>
+  </g>
+
+  <!-- Cartel tipo «suelo mojado» -->
+  <g>
+    <!-- Pata trasera -->
+    <path d="M394 372 L402 372 L420 470 L410 470 Z" fill="#D9A92E"/>
+    <!-- Asa -->
+    <path fill-rule="evenodd" d="M338 374 L338 362 C 338 356, 342 352, 348 352 L 372 352 C 378 352, 382 356, 382 362 L 382 374 Z M348 360 L372 360 C 374 360, 375 361, 375 363 L 375 366 L 345 366 L 345 363 C 345 361, 346 360, 348 360 Z" fill="#F4C64E"/>
+    <!-- Panel frontal -->
+    <path d="M330 370 L390 370 L408 470 L312 470 Z" fill="#F4C64E" stroke="#D9A92E" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M336 378 L384 378 L400 462 L320 462 Z" fill="none" stroke="#252525" stroke-width="2" stroke-linejoin="round" opacity="0.85"/>
+    <!-- Pies -->
+    <rect x="308" y="468" width="22" height="6" rx="2" fill="#252525"/>
+    <rect x="390" y="468" width="22" height="6" rx="2" fill="#252525"/>
+    <!-- Textos -->
+    <text x="360" y="396" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#252525" letter-spacing="2">ERROR</text>
+    <text x="360" y="427" text-anchor="middle" font-family="Inter, sans-serif" font-size="26" font-weight="800" fill="#252525">404</text>
+    <!-- Logotipo Véria -->
+    <path d="M334 440 L341.5 456" fill="none" stroke="#287A5A" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M341 456 C 342 446, 346 440, 354 436 C 354.5 445, 349.5 452, 341 456 Z" fill="#4FA77A"/>
+    <text x="352" y="457" font-family="Inter, sans-serif" font-size="19" font-weight="800" fill="#287A5A" letter-spacing="-0.6">érıa</text>
+    <path d="M371.5 443 C 371.5 437, 375.5 433.5, 381 433 C 381 438.5, 377 442.5, 371.5 443 Z" fill="#F28B61"/>
+  </g>
+</svg>

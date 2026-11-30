@@ -1,0 +1,114 @@
+.header {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 14px 40px;
+  display: flex;
+  flex-wrap: wrap;            /* en pantallas estrechas, los bloques bajan de línea */
+  align-items: center;
+  gap: 24px 48px;
+}
+
+.header__logo {
+  display: flex;
+}
+
+.header__logo img {
+  height: 64px;
+  width: auto;
+}
+
+/* ===== Menú principal ===== */
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  flex: 1 1 auto;             /* ocupa el espacio libre y empuja las acciones a la derecha */
+}
+
+.header__link {
+  font-size: 20px;
+  font-weight: 500;
+  padding: 8px 0;
+  /* borde transparente: reserva el espacio para que el texto
+     no "salte" cuando el enlace pasa a estar activo */
+  border-bottom: 3px solid transparent;
+}
+
+.header__link.active {
+  font-weight: 700;
+  border-bottom-color: var(--color-primary);
+}
+
+/* ===== Iniciar sesión y cesta ===== */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header__login {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;           /* tamaño mínimo cómodo para pulsar en móvil */
+  padding: 10px 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.header__login.active {
+  border: 2px solid var(--color-primary);
+  font-weight: 700;
+}
+
+.header__cart {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 4px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Contenedor del icono: referencia para colocar el número encima */
+.header__cart-icon {
+  position: relative;
+  display: flex;
+}
+
+/* Número de unidades en la cesta */
+.header__cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  .header__inner {
+    padding: 12px 20px;
+  }
+
+  .header__logo img {
+    height: 48px;
+  }
+}

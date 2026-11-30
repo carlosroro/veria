@@ -1,0 +1,247 @@
+.my-orders {
+  max-width: calc(960px + 80px);   /* 960 px de contenido, como en el mockup */
+  padding-top: 32px;
+  padding-bottom: 72px;
+}
+
+.my-orders__message {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--color-text-soft);
+}
+
+.my-orders__count {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.my-orders__count strong {
+  color: var(--color-text);
+}
+
+/* ===== Sin pedidos ===== */
+.my-orders__empty {
+  padding: 48px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.my-orders__empty p {
+  margin: 0;
+  font-size: 17px;
+  color: var(--color-text-soft);
+}
+
+/* ===== Lista de pedidos ===== */
+.my-orders__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.my-orders__card {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+/* Cabecera del pedido: datos, estado, total y botón */
+.my-orders__summary {
+  padding: 16px 20px;
+  display: grid;
+  /* Anchos fijos para estado, total y botón: las columnas quedan alineadas entre tarjetas */
+  grid-template-columns: 1fr 1fr 1.4fr 150px 110px 130px;
+  align-items: center;
+  gap: 16px;
+}
+
+.my-orders__card.is-open .my-orders__summary {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.my-orders__fact {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.my-orders__fact span {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.my-orders__fact strong {
+  font-size: 16px;
+}
+
+/* Estado del pedido */
+.my-orders__status {
+  justify-self: start;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.my-orders__status--paid {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.my-orders__status--pending {
+  background-color: #FBEFD5;
+  color: #8A5A0B;
+}
+
+.my-orders__status--cancelled {
+  background-color: #FDE7DF;
+  color: #A1401B;
+}
+
+.my-orders__total {
+  font-size: 20px;
+  text-align: right;
+}
+
+.my-orders__toggle {
+  justify-self: end;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 19px;
+  background-color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  cursor: pointer;
+}
+
+.my-orders__toggle:hover {
+  background-color: var(--color-primary-soft);
+}
+
+/* ===== Detalle desplegado ===== */
+.my-orders__detail {
+  padding: 0 20px;
+}
+
+.my-orders__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.my-orders__item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.my-orders__thumb {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.my-orders__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.my-orders__item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.my-orders__item-info a {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.my-orders__item-info a:hover {
+  color: var(--color-primary);
+}
+
+.my-orders__item-info span {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.my-orders__footer {
+  padding: 14px 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.my-orders__breakdown strong {
+  color: var(--color-text);
+}
+
+.my-orders__pending {
+  margin: 0 -20px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--color-border);
+  background-color: #FFF9EC;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: #8A5A0B;
+}
+
+.my-orders__pending .btn {
+  height: 42px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  .my-orders__summary {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px 16px;
+  }
+
+  .my-orders__total {
+    text-align: left;
+  }
+
+  .my-orders__detail {
+    padding: 0 16px;
+  }
+
+  .my-orders__pending {
+    margin: 0 -16px;
+    padding: 14px 16px;
+  }
+}

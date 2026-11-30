@@ -1,0 +1,13 @@
+/* La página ocupa al menos toda la pantalla y el main crece:
+   así el pie queda siempre abajo aunque haya poco contenido */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__main {
+  flex: 1;
+  display: flex;               /* permite que la página interior también */
+  flex-direction: column;      /* ocupe todo el alto disponible */
+}

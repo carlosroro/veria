@@ -1,0 +1,111 @@
+/* ===== Identidad de Véria ===== */
+:root {
+  /* Paleta de colores */
+  --color-primary: #287A5A;       /* verde Véria: principal */
+  --color-primary-soft: #DCEFE5;  /* verde suave: fondos y resaltes */
+  --color-accent: #F28B61;        /* coral: ofertas y botones secundarios */
+  --color-bg: #FAF9F5;            /* crema: fondo general */
+  --color-text: #252525;          /* carbón: texto */
+  --color-primary-dark: #1C5A42;  /* hover y títulos sobre verde suave */
+  --color-border: #E4EEE8;        /* bordes suaves */
+  --color-border-strong: #CFE3D8; /* bordes de botones */
+  --color-white: #FFFFFF;
+  --color-text-soft: #2F3B35;      /* textos secundarios */
+  --color-text-muted: #5A5A5A;     /* textos terciarios: formato, descripciones */
+  --color-surface: #F2F8F4;        /* fondo de imágenes vacías y tarjetas */
+  --color-accent-dark: #B4502A;    /* coral oscuro: textos y avisos sobre fondo claro */
+  --color-accent-soft: #FDF1EB;    /* coral muy suave: fondo de avisos */
+  --color-accent-border: #F6C7B1;  /* coral claro: borde de avisos */
+  --color-accent-text: #5A2A16;    /* texto de los avisos */
+  --color-disabled: #B8C9C0;       /* botones desactivados */
+  --color-placeholder: #8FBFA8;    /* icono de imagen cuando no hay foto */
+  --color-warning-soft: #FBEBC8;   /* amarillo suave: avisos informativos */
+  --color-warning-text: #4A3608;   /* texto de los avisos informativos */
+
+  /* Maquetación */
+  --max-width: 1360px;             /* ancho máximo del contenido */
+
+  /* Tipografía */
+  --font-base: 'Inter Variable', system-ui, sans-serif;
+}
+
+/* ===== Estilos base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;   /* el padding y el borde no suman al ancho */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  background-color: var(--color-white);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* ===== Botones (se usan en varias páginas) ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 27px;          /* la mitad de la altura: bordes totalmente redondos */
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+}
+
+.btn--secondary {
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-primary-soft);
+}
+
+/* ===== Contenedor: mismo ancho y márgenes que la cabecera ===== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+}
+
+/* Oculta un elemento a la vista pero no a los lectores de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

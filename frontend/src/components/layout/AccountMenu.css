@@ -1,0 +1,81 @@
+.account {
+  position: relative;   /* el menú se coloca respecto a este contenedor */
+}
+
+.account__button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account__button:hover {
+  border-color: var(--color-primary);
+}
+
+.account__name {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;   /* nombres largos se cortan con ... */
+  white-space: nowrap;
+}
+
+.account__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  min-width: 220px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-white);
+  box-shadow: 0 8px 24px rgba(37, 37, 37, 0.12);
+}
+
+.account__menu a,
+.account__menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account__menu a:hover,
+.account__menu button:hover {
+  background-color: var(--color-surface);
+  color: var(--color-primary-dark);
+}
+
+/* "Cerrar sesión" separado del resto */
+.account__menu li:last-child {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 768px) {
+  .account__menu {
+    left: 0;
+    right: auto;
+  }
+}
