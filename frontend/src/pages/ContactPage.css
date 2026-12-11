@@ -92,7 +92,7 @@
   background-color: var(--color-primary-soft);
 }
 
-/* El iframe ocupa todo el marco, encima del aviso */
+/* El iframe ocupa todo el marco */
 .contact__map-frame {
   position: absolute;
   inset: 0;
@@ -101,18 +101,26 @@
   border: 0;
 }
 
-/* Solo se ve si el mapa no carga (sin conexión) */
+/* Aviso que ocupa el marco en lugar del mapa cuando no hay conexión */
 .contact__map-fallback {
   position: absolute;
   inset: 0;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
+  text-align: center;
   font-size: 14px;
   font-weight: 600;
   color: var(--color-primary-dark);
+}
+
+.contact__map-fallback-hint {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-soft);
 }
 
 .contact__map-link {
