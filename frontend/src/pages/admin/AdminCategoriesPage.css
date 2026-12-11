@@ -6,7 +6,7 @@
   align-items: start;
 }
 
-/* ----- Tabla (estilos comunes en AdminLayout.css) ----- */
+/* ----- Tabla ----- */
 .admin-categories__list {
   overflow-x: auto;
 }
@@ -33,8 +33,6 @@
   font-weight: 700;
 }
 
-/* Los campos son el FormField común; aquí solo se hacen algo más compactos
-   (afecta únicamente a este formulario, no al login ni al registro) */
 .admin-categories__form .field__input {
   height: 44px;
   font-size: 15px;
@@ -73,5 +71,12 @@
 
   .admin-categories__form {
     order: -1;
+  }
+}
+
+/* ----- Móvil: se oculta la columna Slug para que la tabla quepa entera ----- */
+@media (max-width: 600px) {
+  .admin-categories .admin-table__slug {
+    display: none;
   }
 }

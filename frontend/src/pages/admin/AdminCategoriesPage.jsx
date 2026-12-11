@@ -29,7 +29,7 @@ function AdminCategoriesPage() {
       .finally(() => setLoading(false))
   }, [])
 
-  // Al escribir el nombre, el slug se rellena solo… salvo que se haya tocado a mano
+  // Al escribir el nombre, el slug se rellena solo salvo que se haya tocado a mano
   function handleNameChange(event) {
     const name = event.target.value
     setForm((f) => ({ ...f, name, slug: f.slugEdited ? f.slug : slugify(name) }))
@@ -90,7 +90,7 @@ function AdminCategoriesPage() {
       if (form.id === category.id) setForm(EMPTY_FORM)
       setNotice({ type: 'ok', text: `Categoría "${category.name}" borrada.` })
     } catch (error) {
-      setNotice({ type: 'error', text: error.message })   // p. ej. 409: tiene productos
+      setNotice({ type: 'error', text: error.message })
     }
   }
 
@@ -118,7 +118,7 @@ function AdminCategoriesPage() {
               <thead>
                 <tr>
                   <th>Nombre</th>
-                  <th>Slug</th>
+                  <th className="admin-table__slug">Slug</th>
                   <th className="admin-table__number">Productos</th>
                   <th className="admin-table__actions">Acciones</th>
                 </tr>
