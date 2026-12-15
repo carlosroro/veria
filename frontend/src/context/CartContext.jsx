@@ -36,6 +36,8 @@ export function CartProvider({ children }) {
   // Usuario cuya cesta ya se ha sincronizado (evita repetir la fusión)
   const syncedUserId = useRef(null)
 
+  const lastRequest = useRef(0)
+
   // Cada vez que cambia la cesta del invitado, se guarda en el navegador
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(guestItems))
@@ -91,16 +93,22 @@ export function CartProvider({ children }) {
     else setGuestItems(next)
   }
 
-  // Envía el cambio a la API. La respuesta (la cesta completa) sustituye a la nuestra.
-  // Si falla, se vuelve a pedir la cesta para mostrar la del servidor
   function sendToServer(method, path, body) {
     const userId = user.id
+    lastRequest.current += 1
+    const requestId = lastRequest.current
+    const isLatest = () => requestId === lastRequest.current
 
     apiSend(method, path, body)
-      .then((cart) => setServerCart({ userId, items: cart }))
+      .then((cart) => {
+        if (isLatest()) setServerCart({ userId, items: cart })
+      })
       .catch(() => {
+        if (!isLatest()) return
         apiGet('/cart')
-          .then((cart) => setServerCart({ userId, items: cart }))
+          .then((cart) => {
+            if (isLatest()) setServerCart({ userId, items: cart })
+          })
           .catch(() => {})
       })
   }
@@ -177,7 +185,6 @@ export function CartProvider({ children }) {
       .catch(() => {})
   }
 
-  // Datos derivados: se calculan a partir de items, no se guardan aparte
   const count = items.reduce((sum, item) => sum + item.quantity, 0)
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
