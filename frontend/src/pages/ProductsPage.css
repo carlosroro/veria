@@ -288,3 +288,11 @@
     padding: 20px 16px;
   }
 }
+
+/* ===== Móvil pequeño ===== */
+@media (max-width: 600px) {
+  .catalog__search .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

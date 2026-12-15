@@ -8,13 +8,13 @@
   margin: 0 auto;
   padding: 14px 40px;
   display: flex;
-  flex-wrap: wrap;            /* en pantallas estrechas, los bloques bajan de línea */
   align-items: center;
-  gap: 24px 48px;
+  gap: 20px;
 }
 
 .header__logo {
   display: flex;
+  margin-right: 28px;
 }
 
 .header__logo img {
@@ -22,20 +22,25 @@
   width: auto;
 }
 
-/* ===== Menú principal ===== */
+/* ===== Menú: enlaces + cuenta (en el móvil, desplegable) ===== */
+.header__menu {
+  flex: 1 1 auto;             /* ocupa el espacio libre y empuja la cesta a la derecha */
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
 .header__nav {
+  flex: 1 1 auto;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 40px;
-  flex: 1 1 auto;             /* ocupa el espacio libre y empuja las acciones a la derecha */
 }
 
 .header__link {
   font-size: 20px;
   font-weight: 500;
   padding: 8px 0;
-  /* borde transparente: reserva el espacio para que el texto
-     no "salte" cuando el enlace pasa a estar activo */
   border-bottom: 3px solid transparent;
 }
 
@@ -45,10 +50,9 @@
 }
 
 /* ===== Iniciar sesión y cesta ===== */
-.header__actions {
+.header__account {
   display: flex;
   align-items: center;
-  gap: 20px;
 }
 
 .header__login {
@@ -102,7 +106,67 @@
   justify-content: center;
 }
 
-/* ===== Móvil ===== */
+/* ===== Botón de menú (solo en pantallas estrechas) ===== */
+.header__toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.header__toggle:hover {
+  background-color: var(--color-surface);
+}
+
+/* ===== Tableta y móvil: menú desplegable ===== */
+@media (max-width: 1024px) {
+  .header__inner {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+
+  /* Logo a la izquierda; cesta y botón de menú a la derecha */
+  .header__logo {
+    margin-right: auto;
+  }
+
+  .header__toggle {
+    display: flex;
+  }
+
+  /* El menú baja a su propia línea, debajo, y está plegado hasta que se abre */
+  .header__menu {
+    order: 3;
+    flex-basis: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 8px 0 12px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .header__menu.is-open {
+    display: flex;
+  }
+
+  .header__nav {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .header__link {
+    padding: 12px 0;
+    align-self: flex-start;   /* el subrayado del enlace activo, solo bajo el texto */
+  }
+}
+
 @media (max-width: 768px) {
   .header__inner {
     padding: 12px 20px;

@@ -155,3 +155,15 @@
     padding: 28px 24px;
   }
 }
+
+/* ===== Móvil pequeño: botones a todo el ancho ===== */
+@media (max-width: 600px) {
+  .about__cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .about__cta-actions .btn {
+    justify-content: center;
+  }
+}
