@@ -22,5 +22,15 @@ services:
     depends_on:
       - db
 
+  # Recoge los correos que envía la aplicación sin mandarlos a nadie.
+  # Se ven en http://localhost:8025
+  mailpit:
+    image: axllent/mailpit
+    container_name: veria-mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"   # web para ver los correos
+      - "1025:1025"   # servidor SMTP al que envía Laravel
+
 volumes:
   db_data:

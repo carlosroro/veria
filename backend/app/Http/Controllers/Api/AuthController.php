@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -77,5 +80,64 @@ class AuthController extends Controller
         $request->session()->regenerateToken();  // nuevo token CSRF
 
         return response()->noContent();   // 204: todo bien, sin contenido
+    }
+
+    // POST /api/forgot-password
+    // Envía un correo con un enlace para elegir una contraseña nueva
+    public function forgotPassword(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'email' => ['required', 'email'],
+        ], [
+            'email.required' => 'Escribe tu correo electrónico.',
+            'email.email' => 'El correo electrónico no es válido.',
+        ]);
+
+        // Laravel crea el código, lo guarda cifrado en password_reset_tokens y envía el correo.
+        // Si el correo no existe no se envía nada, pero la respuesta es la misma:
+        // así no se puede averiguar qué correos tienen cuenta en la tienda
+        Password::sendResetLink($data);
+
+        return response()->json([
+            'message' => 'Si el correo está registrado, te hemos enviado un enlace para cambiar la contraseña. Revisa tu bandeja de entrada.',
+        ]);
+    }
+
+    // POST /api/reset-password
+    // Cambia la contraseña con el código que llegó en el correo
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'token' => ['required', 'string'],
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'token.required' => 'El enlace no es válido. Pide uno nuevo.',
+            'email.required' => 'El enlace no es válido. Pide uno nuevo.',
+            'email.email' => 'El enlace no es válido. Pide uno nuevo.',
+            'password.required' => 'Escribe una contraseña.',
+            'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
+            'password.confirmed' => 'Las contraseñas no coinciden.',
+        ]);
+
+        // Comprueba que el código es de ese correo y no ha caducado (60 minutos).
+        // Si es válido, ejecuta la función y borra el código: solo sirve una vez
+        $status = Password::reset($data, function (User $user, string $password) {
+            $user->forceFill(['password' => $password])   // se cifra sola por el cast 'hashed'
+                ->setRememberToken(Str::random(60));       // invalida el "Recordarme" de otros dispositivos
+            $user->save();
+
+            event(new PasswordReset($user));
+        });
+
+        if ($status !== Password::PASSWORD_RESET) {
+            throw ValidationException::withMessages([
+                'token' => 'El enlace no es válido o ha caducado. Pide uno nuevo.',
+            ]);
+        }
+
+        return response()->json([
+            'message' => 'Tu contraseña se ha cambiado. Ya puedes iniciar sesión.',
+        ]);
     }
 }

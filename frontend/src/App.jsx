@@ -8,6 +8,8 @@ import CartPage from './pages/CartPage'
 import ContactPage from './pages/ContactPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
+import ForgotPasswordPage from './pages/ForgotPasswordPage'
+import ResetPasswordPage from './pages/ResetPasswordPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import MyOrdersPage from './pages/MyOrdersPage'
@@ -33,6 +35,8 @@ function App() {
         <Route path="contacto" element={<ContactPage />} />
         <Route path="iniciar-sesion" element={<LoginPage />} />
         <Route path="registro" element={<RegisterPage />} />
+        <Route path="recuperar-contrasena" element={<ForgotPasswordPage />} />
+        <Route path="restablecer-contrasena" element={<ResetPasswordPage />} />
 
         {/* Solo con sesión iniciada */}
         <Route element={<ProtectedRoute />}>
