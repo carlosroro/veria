@@ -2,7 +2,7 @@
 
 Tienda online de supermercado desarrollada como Proyecto Integrado del ciclo de Desarrollo de Aplicaciones Web (IES Gran Capitán, Córdoba, curso 2026/2027).
 
-El cliente puede consultar el catálogo, llenar la cesta, pagar (pago simulado) y seguir sus pedidos. El administrador gestiona productos, categorías y pedidos desde su propio panel.
+El cliente puede consultar el catálogo, llenar la cesta, pagar (pago simulado), recibir la confirmación del pedido por correo y seguir sus pedidos. Si olvida su contraseña, puede recuperarla con un enlace que le llega por correo. El administrador gestiona los productos y las categorías desde su propio panel.
 
 ## Tecnologías
 
@@ -12,6 +12,7 @@ El cliente puede consultar el catálogo, llenar la cesta, pagar (pago simulado) 
 | Backend | PHP con Laravel 13 (API REST) |
 | Autenticación | Laravel Sanctum (sesión con cookie) |
 | Base de datos | MariaDB 11 en Docker, con Adminer |
+| Correo en desarrollo | Mailpit, en Docker |
 | Pruebas | PHPUnit |
 
 ## Estructura del repositorio
@@ -20,7 +21,7 @@ El cliente puede consultar el catálogo, llenar la cesta, pagar (pago simulado) 
 veria/
 ├── backend/             API en Laravel
 ├── frontend/            Tienda y panel de administración en React
-└── docker-compose.yml   Base de datos (MariaDB) y Adminer
+└── docker-compose.yml   Base de datos (MariaDB), Adminer y Mailpit
 ```
 
 ## Instalación
@@ -30,7 +31,7 @@ Estos pasos instalan Véria desde cero en un equipo para desarrollarla o probarl
 ### Requisitos previos
 
 - Git, Docker Desktop (en marcha), PHP 8.3 o superior, Composer 2 y Node.js 20.19 o superior.
-- Tener libres los puertos 3306 (base de datos), 8080 (Adminer), 8000 (API) y 5173 (tienda).
+- Tener libres los puertos 3306 (base de datos), 8080 (Adminer), 8025 y 1025 (Mailpit), 8000 (API) y 5173 (tienda).
 
 ### Pasos
 
@@ -41,13 +42,13 @@ Estos pasos instalan Véria desde cero en un equipo para desarrollarla o probarl
    cd veria
    ```
 
-2. **Arrancar la base de datos.** Desde la carpeta del proyecto:
+2. **Arrancar la base de datos y el correo de pruebas.** Desde la carpeta del proyecto:
 
    ```bash
    docker compose up -d
    ```
 
-   Se crean los contenedores `veria-db` (MariaDB) y `veria-adminer`, y la base de datos `veria` con su usuario.
+   Se crean los contenedores `veria-db` (MariaDB), `veria-adminer` y `veria-mailpit` (correo de pruebas), y la base de datos `veria` con su usuario.
 
 3. **Instalar el backend.**
 
@@ -142,6 +143,10 @@ Los datos se pueden consultar con Adminer en http://localhost:8080:
 | Contraseña | veria |
 | Base de datos | veria |
 
+### Correos
+
+Los correos que envía la tienda (confirmación del pedido y recuperación de la contraseña) no salen a internet: los recoge Mailpit y se pueden ver en http://localhost:8025. La configuración ya viene en el `.env.example`.
+
 ### Pruebas automáticas
 
 Desde la carpeta `backend`:
@@ -160,4 +165,4 @@ Deben pasar todas.
 | Las fotos de los productos no se ven | Falta el paso 7: ejecutar `php artisan storage:link`. |
 | No se puede iniciar sesión o aparece el error 419 | Abrir la tienda en http://localhost:5173 y no en el puerto 8000 de la API, para que la cookie de sesión se comparta. |
 | La tienda muestra «No se han podido cargar los productos» | La API no está en marcha (paso 8) o la base de datos está parada (paso 2). |
-
+| No aparecen los correos en http://localhost:8025 | El contenedor `veria-mailpit` no está en marcha (paso 2), o el `.env` no tiene las líneas `MAIL_` de la plantilla `.env.example`. Después de cambiar el `.env`, ejecutar `php artisan config:clear`. |
