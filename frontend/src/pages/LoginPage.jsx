@@ -9,6 +9,7 @@ function LoginPage() {
   const location = useLocation()
   const from = location.state?.from ?? '/'   // a dónde volver después de iniciar sesión
   const fromCheckout = from.startsWith('/tramitar-pedido')
+  const passwordReset = location.state?.passwordReset   // viene de cambiar la contraseña
 
   const [form, setForm] = useState({ email: '', password: '', remember: false })
   const [showPassword, setShowPassword] = useState(false)
@@ -51,6 +52,10 @@ function LoginPage() {
           <h1 className="auth__title">Inicia sesión</h1>
           <p className="auth__text">Accede a tu cuenta para tramitar pedidos y ver tu historial.</p>
         </div>
+
+        {passwordReset && (
+          <div className="auth__notice" role="status">Tu contraseña se ha cambiado. Ya puedes iniciar sesión con la nueva.</div>
+        )}
 
         {fromCheckout && (
           <div className="auth__notice">Inicia sesión para tramitar tu pedido. Los productos de tu cesta se mantendrán.</div>
@@ -98,6 +103,8 @@ function LoginPage() {
               </button>
             </div>
           </div>
+
+          <Link to="/recuperar-contrasena" className="auth__forgot">¿Has olvidado tu contraseña?</Link>
 
           <label className="auth__remember">
             <input type="checkbox" name="remember" checked={form.remember} onChange={handleChange} />

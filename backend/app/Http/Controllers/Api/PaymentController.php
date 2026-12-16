@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\OrderResource;
+use App\Mail\OrderPaidMail;
 use App\Models\Order;
 use App\Models\Product;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 // Pago simulado: valida la tarjeta pero no cobra nada ni guarda sus datos.
@@ -112,7 +114,17 @@ class PaymentController extends Controller
             ], 409);
         }
 
-        return response()->json(new OrderResource($order->fresh()->load('items.product')));
+        $order = $order->fresh()->load('items.product');
+
+        // Correo con el resumen del pedido. Si el servidor de correo falla, el pago
+        // ya está hecho: se anota el error en el log y el cliente recibe su respuesta igual
+        try {
+            Mail::to($request->user())->send(new OrderPaidMail($order));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
+        return response()->json(new OrderResource($order));
     }
 
     // Algoritmo de Luhn: la comprobación que usan las tarjetas reales.

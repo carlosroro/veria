@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import PageHeader from '../components/PageHeader'
 import './ContactPage.css'
 
@@ -42,10 +43,65 @@ const CONTACT_ITEMS = [
   },
 ]
 
-// Dirección que se busca en Google Maps ("Córdoba, España")
+// Dirección que se busca en Google Maps
 const MAP_ADDRESS = 'Calle Arcos de la Frontera 1, 14014 Córdoba, España'
 
+// Dirección de Google que responde vacía: sirve para saber si se puede llegar al mapa
+const MAP_CHECK_URL = 'https://www.google.com/generate_204'
+const MAP_CHECK_TIMEOUT = 5000   // milisegundos
+
+function useMapAvailable() {
+  const [status, setStatus] = useState(() => (navigator.onLine ? 'checking' : 'error'))
+
+  useEffect(() => {
+    let controller = null   // comprobación en curso, para poder cancelarla
+
+    function check() {
+      controller?.abort()
+      const current = new AbortController()
+      controller = current
+      const timer = setTimeout(() => current.abort(), MAP_CHECK_TIMEOUT)
+
+      fetch(MAP_CHECK_URL, { mode: 'no-cors', cache: 'no-store', signal: current.signal })
+        .then(() => {
+          if (controller === current) setStatus('ok')
+        })
+        .catch(() => {
+          if (controller === current) setStatus('error')   // sin conexión o tiempo agotado
+        })
+        .finally(() => clearTimeout(timer))
+    }
+
+    function goOnline() {
+      setStatus('checking')
+      check()
+    }
+
+    function goOffline() {
+      controller?.abort()
+      controller = null
+      setStatus('error')
+    }
+
+    if (navigator.onLine) check()
+    window.addEventListener('online', goOnline)
+    window.addEventListener('offline', goOffline)
+
+    return () => {
+      window.removeEventListener('online', goOnline)
+      window.removeEventListener('offline', goOffline)
+      const pending = controller
+      controller = null      // así la comprobación cancelada ya no cambia el estado
+      pending?.abort()
+    }
+  }, [])
+
+  return status
+}
+
 function ContactPage() {
+  const mapStatus = useMapAvailable()
+
   return (
     <>
       <PageHeader title="Contacto" />
@@ -78,25 +134,35 @@ function ContactPage() {
             ))}
           </ul>
 
-          {/* Mapa de Google Maps incrustado (no necesita clave de API).
-              Debajo del iframe hay un aviso: solo se ve si el mapa no carga (sin internet) */}
           <div className="contact__location">
             <div className="contact__map">
-              <div className="contact__map-fallback">
-                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" />
-                  <path d="M9 4v14" />
-                  <path d="M15 6v14" />
-                </svg>
-                <span>No se ha podido cargar el mapa</span>
-              </div>
-              <iframe
-                className="contact__map-frame"
-                title="Mapa con la ubicación de la tienda Véria"
-                src={`https://www.google.com/maps?q=${encodeURIComponent(MAP_ADDRESS)}&z=16&hl=es&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              {mapStatus === 'ok' && (
+                <iframe
+                  className="contact__map-frame"
+                  title="Mapa con la ubicación de la tienda Véria"
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(MAP_ADDRESS)}&z=16&hl=es&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              )}
+
+              {mapStatus === 'checking' && (
+                <div className="contact__map-fallback">
+                  <span>Cargando el mapa…</span>
+                </div>
+              )}
+
+              {mapStatus === 'error' && (
+                <div className="contact__map-fallback" role="status">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" />
+                    <path d="M9 4v14" />
+                    <path d="M15 6v14" />
+                  </svg>
+                  <span>No se ha podido cargar el mapa</span>
+                  <span className="contact__map-fallback-hint">Comprueba tu conexión a internet</span>
+                </div>
+              )}
             </div>
 
             <a

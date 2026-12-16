@@ -113,3 +113,40 @@
   background-color: var(--color-surface);
   color: var(--color-accent-dark);
 }
+
+/* ===== Móvil pequeño ===== */
+@media (max-width: 600px) {
+  .cart-item {
+    display: grid;
+    grid-template-columns: 72px 1fr auto auto;
+    grid-template-areas:
+      "image info  info  info"
+      "qty   qty   total remove";
+    align-items: center;
+    gap: 16px 12px;
+  }
+
+  .cart-item__image {
+    grid-area: image;
+    width: 72px;
+    height: 72px;
+  }
+
+  .cart-item__info {
+    grid-area: info;
+  }
+
+  .cart-item__qty {
+    grid-area: qty;
+    justify-self: start;
+  }
+
+  .cart-item__total {
+    grid-area: total;
+    min-width: 0;
+  }
+
+  .cart-item__remove {
+    grid-area: remove;
+  }
+}

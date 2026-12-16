@@ -32,7 +32,7 @@
 }
 
 .footer__slogan {
-  color: var(--color-primary-soft);
+  color: var(--color-white);
 }
 
 .footer__column {
@@ -48,7 +48,6 @@
   color: var(--color-white);
 }
 
-/* Enlaces del pie en blanco (sobre fondo verde) */
 .footer a {
   color: var(--color-white);
 }
@@ -65,7 +64,7 @@
   justify-content: space-between;
   gap: 12px;
   font-size: 14px;
-  color: var(--color-primary-soft);
+  color: var(--color-white);
 }
 
 .footer__legal {
@@ -74,8 +73,18 @@
   color: var(--color-white);
 }
 
+/* ===== Móvil ===== */
 @media (max-width: 768px) {
   .footer__inner {
     padding: 40px 20px 24px;
+  }
+
+  .footer__columns {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .footer__brand {
+    flex: none;
   }
 }

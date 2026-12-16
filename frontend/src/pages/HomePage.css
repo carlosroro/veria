@@ -253,3 +253,19 @@
     padding: 32px 24px;
   }
 }
+
+/* ===== Móvil pequeño: botones a todo el ancho ===== */
+@media (max-width: 600px) {
+  .home-hero__actions {
+    flex-direction: column;
+  }
+
+  .home-hero__actions .btn,
+  .home-about__text .btn {
+    justify-content: center;
+  }
+
+  .home-about__text .btn {
+    align-self: stretch;
+  }
+}

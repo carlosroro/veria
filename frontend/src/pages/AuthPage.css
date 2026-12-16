@@ -142,6 +142,28 @@
   text-decoration: underline;
 }
 
+/* Enlace "¿Has olvidado tu contraseña?", debajo del campo de contraseña */
+.auth__forgot {
+  align-self: flex-end;
+  margin-top: -8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.auth__alert a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Enlace con aspecto de botón principal */
+.auth__submit--link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 @media (max-width: 768px) {
   .auth {
     padding: 32px 16px 56px;

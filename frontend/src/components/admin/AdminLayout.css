@@ -156,7 +156,7 @@
 }
 
 .admin-notice--error {
-  background-color: #FDE7DF;     /* coral muy suave */
+  background-color: #FDE7DF;
   color: #A1401B;
 }
 
@@ -215,6 +215,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  vertical-align: middle;
   cursor: pointer;
 }
 
@@ -236,13 +237,12 @@
   cursor: not-allowed;
 }
 
-/* ----- Móvil: el menú lateral pasa arriba, en horizontal ----- */
+/* ----- Móvil ----- */
 @media (max-width: 900px) {
   .admin__header {
     padding: 0 16px;
   }
 
-  /* Menos hueco entre "Ver la tienda" y el menú de la cuenta: que quepan en un móvil */
   .admin__header-actions {
     gap: 8px;
   }
@@ -256,18 +256,45 @@
     flex-direction: column;
   }
 
+  /* Las tres secciones se reparten el ancho a partes iguales: sin desplazamiento horizontal */
   .admin__sidebar {
     width: auto;
-    padding: 10px 12px;
-    flex-direction: row;
-    overflow-x: auto;
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
   }
 
   .admin__sidebar-title {
     display: none;
   }
 
+  .admin__nav-link {
+    min-height: 44px;
+    padding: 8px;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 12px;
+  }
+
   .admin__main {
     padding: 20px 16px 40px;
+  }
+}
+
+/* ----- Móviles pequeños (375 px) ----- */
+@media (max-width: 480px) {
+  .admin__logo {
+    height: 32px;
+  }
+
+  .admin__nav-link svg {
+    display: none;
   }
 }
